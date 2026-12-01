@@ -106,7 +106,7 @@ the surrounding file (2-space indentation in HTML/CSS/JS).
 ## PROJECT_MEMORY
 
 - Branch: `main`.
-- Last-known-good site commit: `5561625d3c52b6fddaa66fb602c205d8b05c6d98`.
-- In progress: The CV layout and star count fallback passed local verification. Verify the updated PDF and homepage on the custom domain.
-- Next command on resume: `SITE_ORIGIN=https://yimouwu.com node tests/check_publications_browser.cjs`.
+- Last-known-good site commit: `b460524015ac2e8fa8920fa06b4ef17fecc5718b`.
+- In progress: None. The unified two-page CV and homepage star count fallback are verified on the custom domain.
+- Next command on resume: `git status --short --branch`.
 - Open blockers: Future VPGGT point-cloud demos need exported scenes. The Hugging Face link can be added after weights are published.
