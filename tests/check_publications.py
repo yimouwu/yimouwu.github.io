@@ -152,6 +152,8 @@ def check_cv():
     file = ROOT / "CV/resume.pdf"
     info = subprocess.check_output(["pdfinfo", str(file)], text=True)
     assert re.search(r"(?m)^Pages:\s+2$", info)
+    fonts = subprocess.check_output(["pdffonts", str(file)], text=True).splitlines()[2:]
+    assert fonts and all(re.search(r"^\S*TimesNewRoman\S*\s+.*\byes\s+yes\s+yes\s+\d+\s+\d+$", row) for row in fonts)
     cv = subprocess.check_output(["pdftotext", "-layout", str(file), "-"], text=True)
     assert re.search(r"(?m)^The Chinese University of Hong Kong\s+Hong Kong\b", cv)
     assert re.search(r"(?m)^The Chinese University of Hong Kong, Shenzhen\s+Shenzhen\b", cv)
@@ -159,7 +161,7 @@ def check_cv():
     pages = [" ".join(page.split()) for page in cv.split("\f") if page.strip()]
     assert pages[0].startswith("Yimou Wu ")
     assert "(Kevin)" not in cv and "(Kevin)" not in info
-    assert re.findall(r"(?m)^RESEARCH[ \t]*$", cv) == ["RESEARCH"]
+    assert re.findall(r"(?m)^RESEARCH EXPERIENCE[ \t]*$", cv) == ["RESEARCH EXPERIENCE"]
     assert not re.search(r"(?i)additional research|selected research|2\s*/\s*2", cv)
     assert pages[1].startswith("OmniPiano:")
     featured = ("Deep Prior Learning for Embodied Perception", "RoboMemory: A Brain-inspired")
@@ -169,6 +171,10 @@ def check_cv():
         for title in titles:
             assert pages[idx].count(title) == 1 and title not in pages[1 - idx], title
     assert "First author" in pages[0] and "Co-first author" in pages[0]
+    assert "MPhil student, The Chinese University of Hong Kong" in pages[0]
+    assert "MPhil in Surgery (robotics), Faculty of Medicine. Advisor: Prof. Zheng Li." in pages[0]
+    assert re.search(r"Co-first author.*CoRL\), 2026.*Earlier version accepted at a NeurIPS 2025 workshop", pages[0])
+    assert "President, School of Data Science Student Club" not in cv and "(36/210)" not in cv
     assert pages[1].count("Co-author") == 2 and "First author" in pages[1]
     assert "Embodied-AI-Guide" in pages[1] and "Contributor" in pages[1]
     assert "Contributor | 17.1k GitHub stars" in pages[1]

@@ -1,10 +1,9 @@
 \documentclass[12pt,letterpaper]{article}
 \usepackage[top=0.54in,bottom=0.57in,left=0.70in,right=0.70in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,enumitem}
+\usepackage{fontspec,enumitem}
+\setmainfont{Times New Roman}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Yimou Wu - Research CV},pdfauthor={Yimou Wu}}
-\renewcommand{\familydefault}{\sfdefault}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -13,7 +12,7 @@
 \urlstyle{same}
 \newcommand{\divider}{\enspace\textbar\enspace}
 \newcommand{\cvsection}[1]{\par\addvspace{12pt}%
-  {\small\bfseries\textls[110]{\MakeUppercase{#1}}}\par\nobreak
+  {\fontsize{11}{13}\selectfont\bfseries\MakeUppercase{#1}}\par\nobreak
   \vspace{2pt}\hrule height 0.4pt\vspace{6pt}}
 \newcommand{\paper}[4]{\par\addvspace{10pt}%
   {\large\bfseries\href{#1}{#2}\par}\nobreak
@@ -27,7 +26,7 @@
 
 {\fontsize{28}{30}\selectfont\bfseries Yimou Wu}\hfill
 \href{mailto:yimouwu@link.cuhk.edu.hk}{yimouwu@link.cuhk.edu.hk}\par
-MPhil student in robotics, The Chinese University of Hong Kong\hfill
+MPhil student, The Chinese University of Hong Kong\hfill
 \href{https://yimouwu.com}{yimouwu.com}\par
 {\small Embodied perception, robot learning and control\hfill
 \href{https://scholar.google.com/citations?user=6kbLcKYAAAAJ}{Google Scholar}\divider
@@ -40,7 +39,7 @@ MPhil in Surgery (robotics), Faculty of Medicine. Advisor: Prof. Zheng Li.\par\v
 BEng in Computer Science and Engineering, School of Data Science.\par\vspace{4pt}
 \textbf{University of California, Berkeley}\hfill Visiting Student\par
 
-\cvsection{Research}
+\cvsection{Research Experience}
 \paper{https://arxiv.org/abs/2610.05531v1}{Deep Prior Learning for Embodied Perception (VPGGT)}
   {\textbf{First author}\divider arXiv preprint, 2026\hfill\href{https://yimouwu.com/vpggt/}{Project page}}
   {\me, J. Guo, Y.-h. Liu, Z. Li}
@@ -62,7 +61,8 @@ accuracy at 5\textdegree{} from \textbf{43.16\% to 76.74\%} under matched fine-t
 \paper{https://arxiv.org/abs/2508.01415}{RoboMemory: A Brain-inspired Multi-memory Agentic Framework for Interactive Environmental Learning in Physical Embodied Systems}
   {\textbf{Co-first author}\divider Conference on Robot Learning (CoRL), 2026\hfill
    \href{https://sp4595.github.io/robomemory/}{Project page}}
-  {M. Lei*, H. Cai*, Y. Yang*, \me*, et al.\enspace (*equal contribution)}
+  {M. Lei*, H. Cai*, Y. Yang*, \me*, et al.\enspace (*equal contribution)\\
+   Earlier version accepted at a NeurIPS 2025 workshop.}
 What should a robot remember from a failed attempt so it can plan its next one?
 \begin{contributions}
   \item \textbf{Framework and implementation.} Jointly proposed a planner that draws on spatial,
@@ -103,14 +103,12 @@ under wave-induced motion.\par
   {Contributor\divider\href{https://github.com/TianxingChen/Embodied-AI-Guide/stargazers}{17.1k GitHub stars}}
 Community-maintained guide to embodied AI, from robot simulation to learning-based control.\par
 
-\cvsection{Teaching and service}
+\cvsection{Teaching}
 \entry{Teaching Assistant, Medical Robotics (BMEG 5750)}{2025--2026}
-The Chinese University of Hong Kong\par\vspace{4pt}
-\entry{President, School of Data Science Student Club}{2023--2024}
-The Chinese University of Hong Kong, Shenzhen\par
+The Chinese University of Hong Kong\par
 
 \cvsection{Honors and awards}
-\textbf{Outstanding Graduate}, School of Data Science, CUHK-Shenzhen (36/210)\hfill 2025\par\vspace{4pt}
+\textbf{Outstanding Graduate}, School of Data Science, CUHK-Shenzhen\hfill 2025\par\vspace{4pt}
 \textbf{Second Prize}, 14th Chinese Mathematics Competitions (non-math majors)\hfill 2023\par\vspace{4pt}
 \textbf{Peer Advisor Award}, School of Data Science, CUHK-Shenzhen\hfill 2023\par
 
