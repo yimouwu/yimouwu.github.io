@@ -138,25 +138,30 @@ function toggleAbstract(btn) {
 })();
 
 
-/* PUBLICATION VIDEO PREVIEW */
-const omniPianoPreview = document.getElementById('omnipiano-preview');
-if (omniPianoPreview) {
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function updatePreviewPlayback() {
-    if (motionPreference.matches) {
-      omniPianoPreview.pause();
-      return;
+/* PUBLICATION VIDEO PREVIEWS */
+const publicationPreviews = document.querySelectorAll('.pub-preview[data-demo] video');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const previewObserver = new IntersectionObserver(function(entries) {
+  for (const entry of entries) {
+    const video = entry.target;
+    if (!entry.isIntersecting || motionPreference.matches) {
+      video.pause();
+      continue;
     }
 
-    omniPianoPreview.play().catch(function() {
-      // The poster still opens the full demo if the browser blocks autoplay.
+    video.play().catch(function() {
+      // The poster remains a clickable demo if the browser blocks autoplay.
     });
   }
+});
 
-  updatePreviewPlayback();
-  motionPreference.addEventListener('change', updatePreviewPlayback);
-}
+publicationPreviews.forEach(video => previewObserver.observe(video));
+motionPreference.addEventListener('change', function() {
+  publicationPreviews.forEach(function(video) {
+    previewObserver.unobserve(video);
+    previewObserver.observe(video);
+  });
+});
 
 /* VIDEO MODAL */
 let videoModalTrigger;
@@ -194,6 +199,13 @@ document.addEventListener('DOMContentLoaded', function() {
       if (e.target === this) closeVideoModal();
     });
   }
+});
+
+document.addEventListener('click', function(e) {
+  const link = e.target.closest('a[data-demo]');
+  if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  openVideoModal(link.href);
 });
 
 document.addEventListener('keydown', function(e) {

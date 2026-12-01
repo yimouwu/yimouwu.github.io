@@ -2,7 +2,6 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8766';
 const screenshotDir = process.env.SCREENSHOT_DIR;
-const optionalBlogCover = '/assets/images/blog/robot-intelligence-embodiment/cover.png';
 
 async function screenshot(locator, name) {
   if (screenshotDir) await locator.screenshot({ path: screenshotDir + '/' + name + '.png' });
@@ -24,6 +23,12 @@ async function inspectMedia(video, muted) {
 }
 
 async function checkProjectLayout(page) {
+  const tldr = await page.locator('#abstract .tldr').boundingBox();
+  const body = await page.locator('#abstract .section-inner').boundingBox();
+  assert.ok(Math.abs(tldr.width - body.width) <= 1 && Math.abs(tldr.x - body.x) <= 1);
+  const finetuning = page.locator('#prc-intervention');
+  assert.ok(await finetuning.isVisible());
+  assert.equal(await finetuning.evaluate(el => el.closest('details') === null), true);
   const authors = await page.locator('.authors a').evaluateAll(links => links.map(link => ({
     url: link.href,
     weight: getComputedStyle(link).fontWeight,
@@ -70,6 +75,27 @@ async function checkPreview(page, checkLoop = false) {
   }
 }
 
+async function checkPublicationDemo(page, id, tap = false) {
+  const item = page.locator('#' + id);
+  const preview = item.locator('.pub-preview');
+  await preview.scrollIntoViewIfNeeded();
+  assert.ok(await preview.locator('.pub-preview-play').isVisible());
+  const inlineVideo = preview.locator('video');
+  assert.ok(await inlineVideo.evaluate(el => el.muted && el.loop && el.playsInline));
+  await page.waitForFunction(el => !el.paused && el.currentTime > 0.15, await inlineVideo.elementHandle());
+  const demo = item.getByRole('link', { name: 'Demo', exact: true });
+  assert.equal(await demo.getAttribute('href'), await preview.getAttribute('href'));
+
+  if (tap) await preview.tap();
+  else await preview.click();
+  const player = page.locator('#modal-video');
+  const path = await demo.getAttribute('href');
+  await page.waitForFunction(({ el, path }) => (
+    el.currentSrc === new URL(path, location.href).href && !el.paused && el.currentTime > 0
+  ), { el: await player.elementHandle(), path });
+  await page.getByRole('button', { name: 'Close demo' }).click();
+}
+
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   const issues = [];
@@ -82,8 +108,6 @@ async function checkPreview(page, checkLoop = false) {
     });
     page.on('response', response => {
       if (!response.url().startsWith(origin) || response.status() < 400) return;
-      // The existing blog card intentionally renders a placeholder if its cover is absent.
-      if (response.status() === 404 && new URL(response.url()).pathname === optionalBlogCover) return;
       issues.push(response.url());
     });
   };
@@ -131,9 +155,17 @@ async function checkPreview(page, checkLoop = false) {
 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(origin + '/#omnipiano', { waitUntil: 'domcontentloaded' });
-  if (await page.locator(`img[src="${optionalBlogCover.slice(1)}"]`).isHidden()) {
-    await page.locator('.blog-media-placeholder').waitFor({ state: 'visible' });
-  }
+  assert.equal(await page.locator('a[href="#blog"]').count(), 0);
+  assert.equal(await page.locator('#blog').isVisible(), false);
+  assert.match(await page.locator('.hero-intro').last().innerText(), /B\.Eng\. at CUHK-Shenzhen/);
+  const contribution = page.locator('#open-source');
+  assert.ok(await contribution.isVisible());
+  assert.match(await contribution.innerText(), /Contributor/);
+  assert.equal(await contribution.getByRole('link', { name: 'Embodied-AI-Guide' }).getAttribute('href'),
+    'https://github.com/TianxingChen/Embodied-AI-Guide');
+  const cv = await page.request.get(origin + '/CV/resume.pdf');
+  assert.ok(cv.ok());
+  assert.ok((await cv.body()).subarray(0, 5).equals(Buffer.from('%PDF-')));
   const cover = page.locator('a.pub-preview[href="vpggt/"] img');
   assert.equal(await cover.getAttribute('src'), 'vpggt/static/images/overview.png');
   assert.equal(await cover.evaluate(async el => { await el.decode(); return el.naturalWidth; }), 1510);
@@ -153,6 +185,10 @@ async function checkPreview(page, checkLoop = false) {
   await modal.waitFor({ state: 'hidden' });
   assert.ok(await preview.evaluate(el => el === document.activeElement));
 
+  for (const id of ['robomemory', 'pia', 'uav-recovery']) await checkPublicationDemo(page, id);
+  await screenshot(page.locator('#research'), 'publications');
+  await screenshot(page.locator('#open-source'), 'open-source');
+
   await phone.emulateMedia({ reducedMotion: 'no-preference' });
   await phone.goto(origin + '/#omnipiano', { waitUntil: 'domcontentloaded' });
   await checkPreview(phone);
@@ -161,6 +197,8 @@ async function checkPreview(page, checkLoop = false) {
   await phone.getByRole('button', { name: 'Close demo' }).tap();
   assert.equal(await phone.locator('#video-modal').isVisible(), false);
 
+  await checkPublicationDemo(phone, 'robomemory', true);
+  await phone.locator('#omnipiano').scrollIntoViewIfNeeded();
   await phone.emulateMedia({ reducedMotion: 'reduce' });
   const phonePreview = phone.locator('#omnipiano .pub-preview video');
   await phone.waitForFunction(el => el.paused, await phonePreview.elementHandle());
@@ -173,5 +211,5 @@ async function checkPreview(page, checkLoop = false) {
 
   assert.deepEqual(issues, []);
   await browser.close();
-  console.log('PASS: VPGGT cover, author links, figures and centering; OmniPiano muted loop, reduced motion and audio modal; existing publication checks');
+  console.log('PASS: publication previews and modals, Open Source and CV, VPGGT layout and permanent fine-tuning table');
 })().catch(error => { console.error(error); process.exit(1); });

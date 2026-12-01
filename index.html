@@ -22,7 +22,7 @@
       </div>
       <nav class="nav-links">
         <a href="#research">Publications</a>
-        <a href="#blog">Blog</a>
+        <a href="#open-source">Open Source</a>
         <a href="#misc">Teaching</a>
       </nav>
       <button id="theme-toggle" aria-label="Toggle dark mode">
@@ -45,11 +45,11 @@
           scene representation, spatial memory, and action.
         </p>
         <p class="hero-intro">
-          Previously, I received my B.Eng. from CUHK, and I was also a Visiting Student at UC Berkeley.
+          Previously, I completed my B.Eng. at CUHK-Shenzhen and was a visiting student at UC Berkeley.
         </p>
 
         <div class="hero-links">
-          <a href="assets/pdf/cv.pdf" target="_blank" class="link-txt">CV</a>
+          <a href="CV/resume.pdf" target="_blank" class="link-txt">CV</a>
           <span class="link-sep">/</span>
           <a href="mailto:yimouwu@link.cuhk.edu.hk" class="link-txt">Email</a>
           <span class="link-sep">/</span>
@@ -148,8 +148,8 @@
         <div class="pub-item" id="omnipiano">
           <div class="pub-media">
             <a href="assets/images/publication/omnipiano/featured-fur-elise.mp4" class="pub-preview"
-               aria-label="Play the OmniPiano Für Elise demo" onclick="openVideoModal(this.href); return false;">
-              <video id="omnipiano-preview" src="assets/images/publication/omnipiano/featured-fur-elise.mp4"
+               aria-label="Play the OmniPiano Für Elise demo" data-demo>
+              <video src="assets/images/publication/omnipiano/featured-fur-elise.mp4"
                      poster="assets/images/publication/omnipiano/featured-fur-elise.jpg"
                      muted loop playsinline preload="none" aria-hidden="true"></video>
               <span class="pub-preview-play" aria-hidden="true">▶</span>
@@ -166,15 +166,19 @@
               <a href="https://arxiv.org/abs/2611.00243" class="pub-link">arXiv</a>
               <a href="https://github.com/SAIL-Research-Lab/omnipiano" class="pub-link">Code</a>
               <a href="assets/images/publication/omnipiano/featured-fur-elise.mp4" class="pub-link"
-                 onclick="openVideoModal(this.href); return false;">Demo · Für Elise</a>
+                 data-demo>Demo · Für Elise</a>
             </div>
           </div>
         </div>
 
-        <div class="pub-item pub-featured">
+        <div class="pub-item pub-featured" id="robomemory">
           <div class="pub-media">
-            <img src="assets/images/publication/RoboMemory/RoboMemory.png" alt=""
-                 onerror="this.parentElement.classList.add('no-media')" />
+            <a href="assets/images/publication/RoboMemory/demo.mp4" class="pub-preview"
+               aria-label="Play the RoboMemory demo" data-demo>
+              <video src="assets/images/publication/RoboMemory/demo.mp4" poster="assets/images/publication/RoboMemory/RoboMemory.png"
+                     class="pub-video-contain" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="pub-preview-play" aria-hidden="true">▶</span>
+            </a>
           </div>
           <div class="pub-info">
             <p class="pub-title"><a href="https://sp4595.github.io/robomemory/" target="_blank">RoboMemory: A Brain-inspired Multi-memory Agentic Framework for Interactive Environmental Learning in Physical Embodied Systems</a></p>
@@ -189,17 +193,19 @@
             <div class="pub-links">
               <a href="https://sp4595.github.io/robomemory/" class="pub-link">Website</a>
               <a href="https://arxiv.org/abs/2508.01415" class="pub-link">Paper</a>
+              <a href="assets/images/publication/RoboMemory/demo.mp4" class="pub-link" data-demo>Demo</a>
             </div>
           </div>
         </div>
 
-        <div class="pub-item">
+        <div class="pub-item" id="pia">
           <div class="pub-media">
-            <video autoplay muted loop playsinline
-                   style="width:100%;height:100%;object-fit:cover;display:block;"
-                   onerror="this.parentElement.classList.add('no-media')">
-              <source src="assets/images/publication/IJRR_pia/demo_compressed.mp4" type="video/mp4" />
-            </video>
+            <a href="assets/images/publication/IJRR_pia/demo_compressed.mp4" class="pub-preview"
+               aria-label="Play the particle importance analysis demo" data-demo>
+              <video src="assets/images/publication/IJRR_pia/demo_compressed.mp4" poster="assets/images/publication/IJRR_pia/demo-poster.jpg"
+                     muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="pub-preview-play" aria-hidden="true">▶</span>
+            </a>
           </div>
           <div class="pub-info">
             <p class="pub-title"><a href="https://doi.org/10.1177/02783649261455368" target="_blank">Particle importance analysis: A fast localization method under indeterminate magnetic sources</a></p>
@@ -209,18 +215,19 @@
             <p class="pub-venue"><strong>IJRR</strong> 2026</p>
             <div class="pub-links">
               <a href="https://doi.org/10.1177/02783649261455368" class="pub-link">Paper</a>
-              <a href="#" class="pub-link" onclick="openVideoModal('assets/images/publication/IJRR_pia/demo_compressed.mp4'); return false;">Video</a>
+              <a href="assets/images/publication/IJRR_pia/demo_compressed.mp4" class="pub-link" data-demo>Demo</a>
             </div>
           </div>
         </div>
 
-        <div class="pub-item">
+        <div class="pub-item" id="uav-recovery">
           <div class="pub-media">
-            <video autoplay muted loop playsinline
-                   style="width:100%;height:100%;object-fit:cover;display:block;"
-                   onerror="this.parentElement.classList.add('no-media')">
-              <source src="assets/images/publication/Neural Network_Aided_Kalman_Filtering_with_Model_Predictive_Control_Enables_Robot-Assisted_UAV_Recovery_and_Suspended_Payload_Capture_on_a_Wavy_Surface/demo_compressed.mp4" type="video/mp4" />
-            </video>
+            <a href="assets/images/publication/Neural Network_Aided_Kalman_Filtering_with_Model_Predictive_Control_Enables_Robot-Assisted_UAV_Recovery_and_Suspended_Payload_Capture_on_a_Wavy_Surface/demo_compressed.mp4" class="pub-preview"
+               aria-label="Play the UAV recovery demo" data-demo>
+              <video src="assets/images/publication/Neural Network_Aided_Kalman_Filtering_with_Model_Predictive_Control_Enables_Robot-Assisted_UAV_Recovery_and_Suspended_Payload_Capture_on_a_Wavy_Surface/demo_compressed.mp4" poster="assets/images/publication/Neural Network_Aided_Kalman_Filtering_with_Model_Predictive_Control_Enables_Robot-Assisted_UAV_Recovery_and_Suspended_Payload_Capture_on_a_Wavy_Surface/demo-poster.jpg"
+                     muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="pub-preview-play" aria-hidden="true">▶</span>
+            </a>
           </div>
           <div class="pub-info">
             <p class="pub-title"><a href="https://arxiv.org/abs/2505.09145" target="_blank">Neural Network Aided Kalman Filtering with Model Predictive Control Enables Robot-Assisted UAV Recovery and Suspended Payload Capture on a Wavy Surface</a></p>
@@ -230,7 +237,7 @@
             <p class="pub-venue"><strong>arXiv</strong> 2025</p>
             <div class="pub-links">
               <a href="https://arxiv.org/abs/2505.09145" class="pub-link">Paper</a>
-              <a href="#" class="pub-link" onclick="openVideoModal('assets/images/publication/Neural Network_Aided_Kalman_Filtering_with_Model_Predictive_Control_Enables_Robot-Assisted_UAV_Recovery_and_Suspended_Payload_Capture_on_a_Wavy_Surface/demo_compressed.mp4'); return false;">Video</a>
+              <a href="assets/images/publication/Neural Network_Aided_Kalman_Filtering_with_Model_Predictive_Control_Enables_Robot-Assisted_UAV_Recovery_and_Suspended_Payload_Capture_on_a_Wavy_Surface/demo_compressed.mp4" class="pub-link" data-demo>Demo</a>
             </div>
             <p class="pub-note">This work was completed but has not been submitted to any conference or journal. The decision reflects timing constraints and considerations among the authors. The arXiv version is a preliminary draft containing unverified sections; the released video and methodology are provided for reference only.</p>
           </div>
@@ -240,7 +247,7 @@
     </div>
   </section>
 
-  <!-- ── BLOG ── -->
+  <!-- Draft blog section. Restore the navigation link when the first post is ready.
   <section id="blog" class="section">
     <div class="section-inner">
       <h2 class="section-title">Blog</h2>
@@ -263,6 +270,19 @@
           </div>
         </a>
       </div>
+    </div>
+  </section>
+
+  -->
+
+  <section id="open-source" class="section">
+    <div class="section-inner">
+      <h2 class="section-title">Open Source</h2>
+      <article>
+        <h3 class="pub-title"><a href="https://github.com/TianxingChen/Embodied-AI-Guide">Embodied-AI-Guide</a></h3>
+        <p class="pub-venue">Contributor · 17.1k GitHub stars</p>
+        <p class="open-source-description">A community-maintained learning guide and resource collection for embodied AI and robotics.</p>
+      </article>
     </div>
   </section>
 

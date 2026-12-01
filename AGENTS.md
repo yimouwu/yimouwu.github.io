@@ -88,8 +88,9 @@ The `CNAME` file pins the custom domain.
   for consistent styling.
 
 ### Testing
-Run `python3 tests/check_publications.py` for the VPGGT and OmniPiano publication
-checks (requires `ffprobe`). To check video seeking with Playwright and Chrome,
+Run `python3 tests/check_publications.py` for the publication table, media,
+and CV checks (requires FFmpeg and Poppler). To check previews, video seeking,
+and responsive layout with Playwright and Chrome,
 run `SITE_ORIGIN=https://yimouwu.com node tests/check_publications_browser.cjs`
 or point `SITE_ORIGIN` at a local server that supports HTTP byte ranges.
 Verify other changes by:

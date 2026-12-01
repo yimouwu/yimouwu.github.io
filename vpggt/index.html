@@ -113,10 +113,10 @@
     .section-alt { background: var(--bg-2); }
     h2.section-heading { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 22px; color: var(--text); }
     h3.sub-heading { font-size: 1.02rem; font-weight: 600; color: var(--text); margin: 28px 0 12px; }
-    .abstract-text { font-size: 1.0rem; color: var(--text-dim); line-height: 1.85; max-width: 900px; }
+    .abstract-text { font-size: 1.0rem; color: var(--text-dim); line-height: 1.85; }
     .abstract-text + .abstract-text { margin-top: 14px; }
 
-    .tldr { display: flex; gap: 12px; align-items: flex-start; background: var(--accent-light); border: 1px solid rgba(77,128,147,0.18); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 28px; max-width: 820px; }
+    .tldr { display: flex; gap: 12px; align-items: flex-start; background: var(--accent-light); border: 1px solid rgba(77,128,147,0.18); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 28px; }
     .tldr-label { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700; color: var(--accent-dark); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; margin-top: 2px; }
     .tldr-text { font-size: 0.90rem; color: var(--text); line-height: 1.65; }
 
@@ -159,8 +159,10 @@
     .pose-profile { max-width: 520px; margin: 20px auto; }
     .pose-profile .table-wrap { margin: 0; }
     .table-wrap:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
-    .result-details { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); margin: 14px 0; }
+    .result-details, .result-panel { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); margin: 14px 0; }
     .result-details summary { padding: 12px 16px; cursor: pointer; color: var(--accent-dark); font-weight: 600; }
+    .result-panel { padding: 12px 16px 0; }
+    .result-panel h3 { color: var(--accent-dark); font-size: 1rem; font-weight: 600; margin-bottom: 12px; }
     .result-details > div { padding: 0 16px 16px; }
     .figure-link { display: block; }
 
@@ -505,55 +507,52 @@
       </figure>
         </div>
       </details>
-      <details class="result-details">
-        <summary>Released weights and matched fine-tuning</summary>
-        <div>
-
-      <p class="method-text">
-        A0 is released OmniVGGT and A1 uses the same weights with PRC enabled. C1 and C2 are matched two-epoch fine-tuning
-        runs. Every supplied modality covers every view. Scores are joint AUC@30° in percent.
-      </p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Released-weight intervention and matched fine-tuning">
-        <table class="rtab" id="prc-intervention" aria-label="Released-weight intervention and matched fine-tuning">
-          <thead>
-            <tr><th scope="col">Input</th><th scope="col">A0</th><th scope="col">A1</th><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C2 − C1 (pp)</th></tr>
-          </thead>
-          <tbody>
-            <tr class="grouprow"><th scope="rowgroup" colspan="6">TartanAir-V2</th></tr>
-            <tr><th scope="row">RGB only</th><td>77.68</td><td>77.68</td><td>75.01</td><td>74.63</td><td>-0.38</td></tr>
-            <tr><th scope="row">Exact cameras</th><td>93.88</td><td>96.09</td><td>84.67</td><td>85.85</td><td>+1.18</td></tr>
-            <tr><th scope="row">Noisy cameras</th><td>88.94</td><td>89.37</td><td>84.65</td><td>85.50</td><td>+0.85</td></tr>
-            <tr><th scope="row">Exact cameras + depth</th><td>93.65</td><td>95.70</td><td>84.76</td><td>85.80</td><td>+1.04</td></tr>
-            <tr><th scope="row">Noisy cameras + depth</th><td>88.76</td><td>89.40</td><td>84.72</td><td>85.51</td><td>+0.79</td></tr>
-          </tbody>
-          <tbody>
-            <tr class="grouprow"><th scope="rowgroup" colspan="6">Virtual KITTI 2</th></tr>
-            <tr><th scope="row">RGB only</th><td>98.86</td><td>98.86</td><td>99.21</td><td>99.15</td><td>-0.06</td></tr>
-            <tr><th scope="row">Exact cameras</th><td>99.74</td><td>99.84</td><td>99.66</td><td>99.87</td><td>+0.21</td></tr>
-            <tr><th scope="row">Noisy cameras</th><td>99.64</td><td>99.73</td><td>99.66</td><td>99.85</td><td>+0.19</td></tr>
-            <tr><th scope="row">Exact cameras + depth</th><td>99.50</td><td>99.75</td><td>99.54</td><td>99.79</td><td>+0.25</td></tr>
-            <tr><th scope="row">Noisy cameras + depth</th><td>99.18</td><td>99.55</td><td>99.52</td><td>99.77</td><td>+0.25</td></tr>
-          </tbody>
-          <tbody>
-            <tr class="grouprow"><th scope="rowgroup" colspan="6">TUM RGB-D</th></tr>
-            <tr><th scope="row">RGB only</th><td>61.94</td><td>61.94</td><td>69.17</td><td>69.33</td><td>+0.16</td></tr>
-            <tr><th scope="row">Exact cameras</th><td>78.95</td><td>81.03</td><td>71.04</td><td>80.46</td><td>+9.42</td></tr>
-            <tr><th scope="row">Noisy cameras</th><td>72.21</td><td>73.50</td><td>70.89</td><td>76.37</td><td>+5.48</td></tr>
-            <tr><th scope="row">Exact cameras + depth</th><td>76.66</td><td>77.81</td><td>71.86</td><td>79.08</td><td>+7.22</td></tr>
-            <tr><th scope="row">Noisy cameras + depth</th><td>71.30</td><td>71.32</td><td>71.16</td><td>75.31</td><td>+4.15</td></tr>
-          </tbody>
-          <tbody>
-            <tr class="grouprow"><th scope="rowgroup" colspan="6">C3VD</th></tr>
-            <tr><th scope="row">RGB only</th><td>40.88</td><td>40.88</td><td>61.55</td><td>61.49</td><td>-0.06</td></tr>
-            <tr><th scope="row">Exact cameras</th><td>71.44</td><td>69.54</td><td>69.42</td><td>88.48</td><td>+19.06</td></tr>
-            <tr><th scope="row">Noisy cameras</th><td>61.05</td><td>59.49</td><td>67.73</td><td>72.81</td><td>+5.08</td></tr>
-            <tr><th scope="row">Exact cameras + depth</th><td>64.70</td><td>56.00</td><td>76.36</td><td>91.04</td><td>+14.68</td></tr>
-            <tr><th scope="row">Noisy cameras + depth</th><td>57.23</td><td>50.67</td><td>74.80</td><td>74.53</td><td>-0.27</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <section class="result-panel" aria-labelledby="matched-finetuning-title">
+        <h3 id="matched-finetuning-title">Released weights and matched fine-tuning</h3>
+        <p class="method-text">
+          A0 is released OmniVGGT and A1 uses the same weights with PRC enabled. C1 and C2 are matched two-epoch fine-tuning
+          runs. Every supplied modality covers every view. Scores are joint AUC@30° in percent.
+        </p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Released-weight intervention and matched fine-tuning">
+          <table class="rtab" id="prc-intervention" aria-label="Released-weight intervention and matched fine-tuning">
+            <thead>
+              <tr><th scope="col">Input</th><th scope="col">A0</th><th scope="col">A1</th><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C2 − C1 (pp)</th></tr>
+            </thead>
+            <tbody>
+              <tr class="grouprow"><th scope="rowgroup" colspan="6">TartanAir-V2</th></tr>
+              <tr><th scope="row">RGB only</th><td>77.68</td><td>77.68</td><td>75.01</td><td>74.63</td><td>-0.38</td></tr>
+              <tr><th scope="row">Exact cameras</th><td>93.88</td><td>96.09</td><td>84.67</td><td>85.85</td><td>+1.18</td></tr>
+              <tr><th scope="row">Noisy cameras</th><td>88.94</td><td>89.37</td><td>84.65</td><td>85.50</td><td>+0.85</td></tr>
+              <tr><th scope="row">Exact cameras + depth</th><td>93.65</td><td>95.70</td><td>84.76</td><td>85.80</td><td>+1.04</td></tr>
+              <tr><th scope="row">Noisy cameras + depth</th><td>88.76</td><td>89.40</td><td>84.72</td><td>85.51</td><td>+0.79</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="grouprow"><th scope="rowgroup" colspan="6">Virtual KITTI 2</th></tr>
+              <tr><th scope="row">RGB only</th><td>98.86</td><td>98.86</td><td>99.21</td><td>99.15</td><td>-0.06</td></tr>
+              <tr><th scope="row">Exact cameras</th><td>99.74</td><td>99.84</td><td>99.66</td><td>99.87</td><td>+0.21</td></tr>
+              <tr><th scope="row">Noisy cameras</th><td>99.64</td><td>99.73</td><td>99.66</td><td>99.85</td><td>+0.19</td></tr>
+              <tr><th scope="row">Exact cameras + depth</th><td>99.50</td><td>99.75</td><td>99.54</td><td>99.79</td><td>+0.25</td></tr>
+              <tr><th scope="row">Noisy cameras + depth</th><td>99.18</td><td>99.55</td><td>99.52</td><td>99.77</td><td>+0.25</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="grouprow"><th scope="rowgroup" colspan="6">TUM RGB-D</th></tr>
+              <tr><th scope="row">RGB only</th><td>61.94</td><td>61.94</td><td>69.17</td><td>69.33</td><td>+0.16</td></tr>
+              <tr><th scope="row">Exact cameras</th><td>78.95</td><td>81.03</td><td>71.04</td><td>80.46</td><td>+9.42</td></tr>
+              <tr><th scope="row">Noisy cameras</th><td>72.21</td><td>73.50</td><td>70.89</td><td>76.37</td><td>+5.48</td></tr>
+              <tr><th scope="row">Exact cameras + depth</th><td>76.66</td><td>77.81</td><td>71.86</td><td>79.08</td><td>+7.22</td></tr>
+              <tr><th scope="row">Noisy cameras + depth</th><td>71.30</td><td>71.32</td><td>71.16</td><td>75.31</td><td>+4.15</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="grouprow"><th scope="rowgroup" colspan="6">C3VD</th></tr>
+              <tr><th scope="row">RGB only</th><td>40.88</td><td>40.88</td><td>61.55</td><td>61.49</td><td>-0.06</td></tr>
+              <tr><th scope="row">Exact cameras</th><td>71.44</td><td>69.54</td><td>69.42</td><td>88.48</td><td>+19.06</td></tr>
+              <tr><th scope="row">Noisy cameras</th><td>61.05</td><td>59.49</td><td>67.73</td><td>72.81</td><td>+5.08</td></tr>
+              <tr><th scope="row">Exact cameras + depth</th><td>64.70</td><td>56.00</td><td>76.36</td><td>91.04</td><td>+14.68</td></tr>
+              <tr><th scope="row">Noisy cameras + depth</th><td>57.23</td><td>50.67</td><td>74.80</td><td>74.53</td><td>-0.27</td></tr>
+            </tbody>
+          </table>
         </div>
-      </details>
+      </section>
       <details class="result-details">
         <summary>Partial coverage and the keep-provided baseline</summary>
         <div>

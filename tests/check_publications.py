@@ -20,10 +20,12 @@ TABLES = {
     "prc-intervention": (20, "33805598fb3e8dfe5cd2fce62b3d0e7fbbe250ee39a4380b79b9e77b6c57bec9"),
     "prior-retention": (16, "1d965075bf7eeb5b88c019dd07cd5b954dfebf59efe65012cd8132263f9411e2"),
 }
+ROBO_DEMO = "assets/images/publication/RoboMemory/demo.mp4"
 VIDEOS = {
     "vpggt/static/videos/factory-tartanair-v2.mp4": (61.77, False),
     "vpggt/static/videos/endoscopy-c3vd.mp4": (100.63, False),
     "assets/images/publication/omnipiano/featured-fur-elise.mp4": (18.0, True),
+    ROBO_DEMO: (109.78, True),
 }
 
 
@@ -86,6 +88,9 @@ def check_assets(project, home):
         "https://github.com/SAIL-Research-Lab/omnipiano",
         "https://sail-research-lab.github.io/omnipiano/",
         "vpggt/#demos",
+        "https://github.com/TianxingChen/Embodied-AI-Guide",
+        "CV/resume.pdf",
+        ROBO_DEMO,
     ):
         assert expected in urls, expected
 
@@ -126,10 +131,39 @@ def check_videos():
         assert abs(float(info["format"]["duration"]) - duration) < 0.15, path
 
 
+def check_robomemory_intro():
+    frames = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-i", str(ROOT / ROBO_DEMO),
+        "-vf", r"select=eq(n\,0)+eq(n\,30)+eq(n\,53)+eq(n\,54),scale=64:36,format=gray",
+        "-fps_mode", "passthrough", "-frames:v", "4", "-f", "rawvideo", "-"
+    ])
+    size = 64 * 36
+    assert len(frames) == size * 4
+
+    def mean_difference(index):
+        current = frames[size * index:size * (index + 1)]
+        return sum(abs(a - b) for a, b in zip(frames[:size], current)) / size
+
+    assert mean_difference(1) < 1 and mean_difference(2) < 1
+    assert mean_difference(3) > 5
+
+
+def check_cv():
+    file = ROOT / "CV/resume.pdf"
+    info = subprocess.check_output(["pdfinfo", str(file)], text=True)
+    assert re.search(r"(?m)^Pages:\s+1$", info)
+    cv = subprocess.check_output(["pdftotext", "-layout", str(file), "-"], text=True)
+    assert re.search(r"(?m)^The Chinese University of Hong Kong\s+Hong Kong\b", cv)
+    assert re.search(r"(?m)^The Chinese University of Hong Kong, Shenzhen\s+Shenzhen\b", cv)
+    assert "Outstanding Graduate, School of Data Science, CUHK-Shenzhen" in cv
+
+
 if __name__ == "__main__":
     project = Page(ROOT / "vpggt/index.html")
     home = Page(ROOT / "index.html")
     check_tables(project)
     check_assets(project, home)
     check_videos()
-    print(f"PASS: {len(TABLES)} paper tables, publication links and assets, {len(VIDEOS)} H.264 videos")
+    check_robomemory_intro()
+    check_cv()
+    print(f"PASS: {len(TABLES)} paper tables, publication links and assets, {len(VIDEOS)} H.264 videos, RoboMemory intro, one-page CV")
