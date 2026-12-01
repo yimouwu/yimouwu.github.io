@@ -62,3 +62,9 @@
 - Browser and deployment acceptance. Run `SITE_ORIGIN=http://127.0.0.1:8766 node tests/check_publications_browser.cjs` locally and repeat on the custom domain after Pages publishes. Require both opportunities immediately under the profile links, readable accent colors in both themes, and a wrapped notice within the bio on mobile. Compare the served PDF with the reviewed copy.
 - Local result. The new CV assertion caught the previous skills section, then passed after rebuilding. Both pages were visually checked at 960 px. The browser suite passed at 1365 px and 390 px. The notice sits below the bio links, displays on a single line on desktop, wraps into two lines on mobile, and has a theme-specific red accent.
 - Published result. Content commit `884033fd51b09f0b4e155eeedb459a817b434f4e` reached origin/main. GitHub Pages run `46596035035` succeeded. The full browser suite passed on `https://yimouwu.com`, including the notice on desktop, mobile, and in dark mode. The red shades have measured contrast ratios of 6.45:1 on white and 8.39:1 on dark. The served CV matched the reviewed PDF byte for byte (SHA-256 `97e8e82453d84bbe88a7f2e7a478a4482dc063acb251ae809c0fa426a3e8e851`).
+
+## Orange accent for the homepage opportunities notice
+
+- Baseline `6a3d9a7`. The notice uses red and muted pink across the two themes.
+- Acceptance before editing. Run `SITE_ORIGIN=http://127.0.0.1:8766 node tests/check_publications_browser.cjs` with an HTTP byte-range-capable static server. Expect existing desktop and mobile checks to pass. Use Chrome computed styles on `.hero-opportunities` to verify RGB `189, 84, 0` in light mode and `255, 173, 100` in dark mode, with at least 4.5:1 contrast in both modes. Repeat the color check on the public homepage after publishing.
+- Local result. The full browser suite passed on desktop and mobile. Chrome rendered the selected oranges with 4.74:1 contrast on white and 10.26:1 on dark. Both appearances were visually checked.

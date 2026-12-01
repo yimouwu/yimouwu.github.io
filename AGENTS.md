@@ -107,6 +107,6 @@ the surrounding file (2-space indentation in HTML/CSS/JS).
 
 - Branch: `main`.
 - Last-known-good site commit: `884033fd51b09f0b4e155eeedb459a817b434f4e`.
-- In progress: None. The homepage opportunities notice and the two-page CV without Technical Skills are verified on the custom domain.
-- Next command on resume: `git status --short --branch`.
+- In progress: The orange notice passed local verification. Verify the updated stylesheet on the custom domain.
+- Next command on resume: `curl -fsSL https://yimouwu.com/assets/css/style.css | cmp assets/css/style.css -`.
 - Open blockers: Future VPGGT point-cloud demos need exported scenes. The Hugging Face link can be added after weights are published.
