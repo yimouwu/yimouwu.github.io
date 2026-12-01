@@ -11,7 +11,9 @@
 \raggedright
 \urlstyle{same}
 \newcommand{\divider}{\enspace\textbar\enspace}
-\newcommand{\cvsection}[1]{\par\addvspace{12pt}%
+\newlength{\cvsectiongap}
+\setlength{\cvsectiongap}{12pt}
+\newcommand{\cvsection}[1]{\par\addvspace{\cvsectiongap}%
   {\fontsize{11}{13}\selectfont\bfseries\MakeUppercase{#1}}\par\nobreak
   \vspace{2pt}\hrule height 0.4pt\vspace{6pt}}
 \newcommand{\paper}[4]{\par\addvspace{10pt}%
@@ -34,9 +36,9 @@ MPhil student, The Chinese University of Hong Kong\hfill
 \cvsection{Education}
 \entry{The Chinese University of Hong Kong}{Hong Kong \divider 2025--present}
 MPhil in Surgery (robotics), Faculty of Medicine. Advisor: Prof. Zheng Li.\par\vspace{4pt}
-\entry{The Chinese University of Hong Kong, Shenzhen}{Shenzhen \divider 2021--2025}
+\entry{The Chinese University of Hong Kong, Shenzhen}{Shenzhen \divider Sep 2021--Jul 2025}
 BEng in Computer Science and Engineering, School of Data Science.\par\vspace{4pt}
-\textbf{University of California, Berkeley}\hfill Visiting Student\par
+\entry{University of California, Berkeley}{Visiting Student \divider Jun 2023--Aug 2023}
 
 \vspace{6pt}
 \textbf{Research interests.}
@@ -46,7 +48,7 @@ their spatial beliefs are still reliable and decide when to look again, recall p
 
 \cvsection{Research Experience}
 \paper{https://arxiv.org/abs/2610.05531v1}{Deep Prior Learning for Embodied Perception (VPGGT)}
-  {\textbf{First author}\divider arXiv preprint, 2026\hfill\href{https://yimouwu.com/vpggt/}{Project page}}
+  {\textbf{First author}\divider arXiv preprint, Oct 2026\hfill\href{https://yimouwu.com/vpggt/}{Project page}}
   {\me, J. Guo, Y.-h. Liu, Z. Li}
 Why can a 3D model given accurate camera poses return worse poses after refinement?
 I traced this failure, termed \emph{prior dilution}, through successive updates of the camera head.
@@ -64,7 +66,7 @@ I traced this failure, termed \emph{prior dilution}, through successive updates 
 accuracy at 5\textdegree{} from \textbf{43.16\% to 76.74\%} under matched fine-tuning.\par
 
 \paper{https://arxiv.org/abs/2508.01415}{RoboMemory: A Brain-inspired Multi-memory Agentic Framework for Interactive Environmental Learning in Physical Embodied Systems}
-  {\textbf{Co-first author}\divider Conference on Robot Learning (CoRL), 2026\hfill
+  {\textbf{Co-first author}\divider Conference on Robot Learning (CoRL), Nov 2026\hfill
    \href{https://sp4595.github.io/robomemory/}{Project page}}
   {M. Lei*, H. Cai*, Y. Yang*, \me*, et al.\enspace (*equal contribution)\\
    Earlier version accepted at a NeurIPS 2025 workshop.}
@@ -82,26 +84,40 @@ the full system raised average task success from \textbf{44.0\% to 70.5\%} with 
 Qwen2.5-VL-72B backbone.\par
 
 \newpage
+\setlength{\cvsectiongap}{8pt}
 \paper{https://arxiv.org/abs/2611.00243}{OmniPiano: Diverse Dexterous Piano-Playing Challenges for Standard, Robust, Safe, and Multi-Agent RL}
-  {\textbf{Co-author}\divider arXiv preprint, 2026\hfill
+  {\textbf{Co-author}\divider arXiv preprint, Oct 2026\hfill
    \href{https://sail-research-lab.github.io/omnipiano/}{Project page}}
   {F. Xu, F. Yang, Y. Xu, R. Zhang, \me, et al.}
 Contributed to benchmark design and development of the \textbf{multi-agent reinforcement learning}
 tasks. Agents control separate groups of hands and share a reward for playing the same score.\par
 
 \paper{https://doi.org/10.1177/02783649261455368}{Particle importance analysis: A fast localization method under indeterminate magnetic sources}
-  {\textbf{Co-author}\divider The International Journal of Robotics Research (IJRR), 2026}
+  {\textbf{Co-author}\divider The International Journal of Robotics Research (IJRR), Jun 2026}
   {R. Xu, Y. Sun, \me, Y. Li, Z. Li}
 Developed \textbf{low-level control} for the manipulator that positioned the external magnetic
 source, using model predictive control to plan its motion during experiments with a magnetic
 endoscope.\par
 
 \paper{https://arxiv.org/abs/2505.09145v3}{Neural Network Aided Kalman Filtering with Model Predictive Control Enables Robot-Assisted Drone Recovery on a Wavy Surface}
-  {\textbf{First author}\divider arXiv preprint, 2025}
+  {\textbf{First author}\divider arXiv preprint (v3), Nov 2025}
   {\me, M. Liang, C. Liu, Z. Cao, R. Xu, H. Qian}
 Built and integrated the UAV and manipulator subsystems. Coupled a learned Kalman filter
 with \textbf{receding-horizon model predictive control} to plan and test capture trajectories
 under wave-induced motion.\par
+
+\cvsection{Internship Experience}
+\entry{Shenzhen Institute of Artificial Intelligence and Robotics for Society}{May 2024--Nov 2024}
+{\small Undergraduate Research Assistant, Shenzhen, China. Supervisors: Prof. Huihuan Qian and Ruoyu Xu.\par}
+Implemented motion-capture-based MPC in ROS and CasADi for UAV-to-vessel object transfers.\par\vspace{4pt}
+\entry{ByteDance}{Dec 2023--Feb 2024}
+{\small Software Development Intern, Remote.\par}
+Built Java/Spring Boot APIs and designed the SQL schema for a news portal.\par
+
+\cvsection{Skillset}
+\textbf{Languages \& Tools.} Python, C/C++, Java, MATLAB, PyTorch, CUDA, ROS, CasADi, Linux, Git.\par
+\textbf{Machine Learning \& Robotics.} Visual foundation model training and fine-tuning, 3D reconstruction,
+multi-agent reinforcement learning, state estimation, and model predictive control.\par
 
 \cvsection{Open source}
 \entry{\href{https://github.com/TianxingChen/Embodied-AI-Guide}{Embodied-AI-Guide}}
@@ -109,7 +125,7 @@ under wave-induced motion.\par
 Community-maintained guide to embodied AI, from robot simulation to learning-based control.\par
 
 \cvsection{Teaching}
-\entry{Teaching Assistant, Medical Robotics (BMEG 5750)}{2025--2026}
+\entry{Teaching Assistant, Medical Robotics (BMEG 5750)}{Jan 2026--May 2026}
 The Chinese University of Hong Kong\par
 
 \cvsection{Honors and awards}

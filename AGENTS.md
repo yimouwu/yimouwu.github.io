@@ -107,6 +107,6 @@ the surrounding file (2-space indentation in HTML/CSS/JS).
 
 - Branch: `main`.
 - Last-known-good site commit: `df23ccd1afd9b47c843141aebcba766d0c51033b`.
-- In progress: None. The homepage and two-page CV share the verified research interest copy.
-- Next command on resume: `git status --short --branch`.
+- In progress: The two-page CV with internships, skillset, and month-level dates has passed local verification. Verify the homepage CV link on the custom domain.
+- Next command on resume: `SITE_ORIGIN=https://yimouwu.com node tests/check_publications_browser.cjs`.
 - Open blockers: Future VPGGT point-cloud demos need exported scenes. The Hugging Face link can be added after weights are published.

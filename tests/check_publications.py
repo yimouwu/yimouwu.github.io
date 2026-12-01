@@ -167,7 +167,7 @@ def check_cv():
     interests = re.search(r'<p class="hero-intro" id="research-interests">\s*([^<]+)</p>', home)
     assert interests, "Missing research interests on the homepage"
     statement = " ".join(interests[1].split())
-    assert re.search(r"EDUCATION.*Visiting Student Research interests\. " + re.escape(statement)
+    assert re.search(r"EDUCATION.*Visiting Student.*Research interests\. " + re.escape(statement)
                      + r" RESEARCH EXPERIENCE", pages[0])
     assert not re.search(r"(?i)additional research|selected research|2\s*/\s*2", cv)
     assert pages[1].startswith("OmniPiano:")
@@ -180,14 +180,18 @@ def check_cv():
     assert "First author" in pages[0] and "Co-first author" in pages[0]
     assert "MPhil student, The Chinese University of Hong Kong" in pages[0]
     assert "MPhil in Surgery (robotics), Faculty of Medicine. Advisor: Prof. Zheng Li." in pages[0]
-    assert re.search(r"Co-first author.*CoRL\), 2026.*Earlier version accepted at a NeurIPS 2025 workshop", pages[0])
+    assert re.search(r"Co-first author.*CoRL\), Nov 2026.*Earlier version accepted at a NeurIPS 2025 workshop", pages[0])
     assert "President, School of Data Science Student Club" not in cv and "(36/210)" not in cv
     assert pages[1].count("Co-author") == 2 and "First author" in pages[1]
     assert "Embodied-AI-Guide" in pages[1] and "Contributor" in pages[1]
     assert "Contributor | 17.1k GitHub stars" in pages[1]
-    assert all(label not in cv for label in (
-        "TECHNICAL SKILLS", "Perception and learning", "Robot control", "Programming and tools",
-    ))
+    assert "Sep 2021–Jul 2025" in pages[0] and "Jun 2023–Aug 2023" in pages[0]
+    assert "Jan 2026–May 2026" in pages[1]
+    assert re.search(r"INTERNSHIP EXPERIENCE.*Shenzhen Institute of Artificial Intelligence and Robotics "
+                     r"for Society May 2024–Nov 2024.*ByteDance Dec 2023–Feb 2024", pages[1])
+    assert re.search(r"SKILLSET Languages & Tools.*Machine Learning & Robotics.*"
+                     r"Visual foundation model training and fine-tuning.*3D reconstruction", pages[1])
+    assert "ByteDance" not in home
 
 
 
