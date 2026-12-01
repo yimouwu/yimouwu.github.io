@@ -163,6 +163,25 @@ async function checkPublicationDemo(page, id, tap = false) {
   assert.match(await contribution.innerText(), /Contributor/);
   assert.equal(await contribution.getByRole('link', { name: 'Embodied-AI-Guide' }).getAttribute('href'),
     'https://github.com/TianxingChen/Embodied-AI-Guide');
+  const stars = contribution.locator('a[href$="/stargazers"]');
+  assert.equal(await stars.getAttribute('href'), 'https://github.com/TianxingChen/Embodied-AI-Guide/stargazers');
+  const badgePage = await browser.newPage();
+  const api = 'https://api.github.com/repos/TianxingChen/Embodied-AI-Guide';
+  for (const status of [200, 403]) {
+    await badgePage.route(api, route => route.fulfill({
+      status,
+      contentType: 'application/json',
+      body: JSON.stringify(status === 200 ? { stargazers_count: 23456 } : {}),
+    }));
+    await Promise.all([
+      badgePage.waitForResponse(api),
+      badgePage.goto(origin, { waitUntil: 'domcontentloaded' }),
+    ]);
+    const badge = badgePage.locator('#open-source a[href$="/stargazers"]');
+    await badge.getByText(status === 200 ? '23,456' : 'GitHub stars', { exact: true }).waitFor();
+    await badgePage.unroute(api);
+  }
+  await badgePage.close();
   const cv = await page.request.get(origin + '/CV/resume.pdf');
   assert.ok(cv.ok());
   assert.ok((await cv.body()).subarray(0, 5).equals(Buffer.from('%PDF-')));

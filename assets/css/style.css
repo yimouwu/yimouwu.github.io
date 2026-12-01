@@ -499,6 +499,20 @@ ul  { list-style: none; }
   margin-bottom: 10px;
 }
 
+.stars-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.08em 0.5em;
+  border: 1px solid currentColor;
+  border-radius: 0.4em;
+  font-size: 0.86em;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+.stars-badge:hover, .stars-badge:focus-visible { text-decoration: underline; }
+
 .blog-excerpt, .open-source-description {
   font-size: 0.95rem;
   color: #555;

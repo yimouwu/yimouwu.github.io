@@ -138,6 +138,22 @@ function toggleAbstract(btn) {
 })();
 
 
+(async function updateStars() {
+  const badge = document.querySelector('.stars-badge');
+  if (!badge) return;
+  try {
+    const response = await fetch(badge.dataset.api);
+    if (!response.ok) return;
+    const { stargazers_count: count } = await response.json();
+    if (!Number.isSafeInteger(count) || count < 0) return;
+    const formatted = count.toLocaleString('en-US');
+    badge.querySelector('.stars-count').textContent = formatted;
+    badge.setAttribute('aria-label', formatted + ' GitHub stars for Embodied-AI-Guide');
+  } catch {
+    // The static link still opens the repository's stargazers when GitHub is unavailable.
+  }
+})();
+
 /* PUBLICATION VIDEO PREVIEWS */
 const publicationPreviews = document.querySelectorAll('.pub-preview[data-demo] video');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -107,6 +107,6 @@ the surrounding file (2-space indentation in HTML/CSS/JS).
 
 - Branch: `main`.
 - Last-known-good site commit: `58fbffabf3f28da73e2417b2894ddf7580a0d6dc`.
-- In progress: None. The publication demos, Open Source section, VPGGT results layout, and updated CV are live on GitHub Pages.
-- Next command on resume: `git status --short --branch`.
+- In progress: The two-page CV and GitHub star badge have passed local verification. Verify the deployment on the custom domain.
+- Next command on resume: `SITE_ORIGIN=https://yimouwu.com node tests/check_publications_browser.cjs`.
 - Open blockers: Future VPGGT point-cloud demos need exported scenes. The Hugging Face link can be added after weights are published.

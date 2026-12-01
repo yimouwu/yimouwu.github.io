@@ -151,11 +151,22 @@ def check_robomemory_intro():
 def check_cv():
     file = ROOT / "CV/resume.pdf"
     info = subprocess.check_output(["pdfinfo", str(file)], text=True)
-    assert re.search(r"(?m)^Pages:\s+1$", info)
+    assert re.search(r"(?m)^Pages:\s+2$", info)
     cv = subprocess.check_output(["pdftotext", "-layout", str(file), "-"], text=True)
     assert re.search(r"(?m)^The Chinese University of Hong Kong\s+Hong Kong\b", cv)
     assert re.search(r"(?m)^The Chinese University of Hong Kong, Shenzhen\s+Shenzhen\b", cv)
     assert "Outstanding Graduate, School of Data Science, CUHK-Shenzhen" in cv
+    pages = [" ".join(page.split()) for page in cv.split("\f") if page.strip()]
+    featured = ("Deep Prior Learning for Embodied Perception", "RoboMemory: A Brain-inspired")
+    other = ("OmniPiano: Diverse Dexterous", "Particle importance analysis:",
+             "Neural Network Aided Kalman Filtering")
+    for idx, titles in enumerate((featured, other)):
+        for title in titles:
+            assert pages[idx].count(title) == 1 and title not in pages[1 - idx], title
+    assert "First author" in pages[0] and "Co-first author" in pages[0]
+    assert pages[1].count("Co-author") == 2 and "First author" in pages[1]
+    assert "Embodied-AI-Guide" in pages[1] and "Contributor" in pages[1]
+
 
 
 if __name__ == "__main__":
@@ -166,4 +177,4 @@ if __name__ == "__main__":
     check_videos()
     check_robomemory_intro()
     check_cv()
-    print(f"PASS: {len(TABLES)} paper tables, publication links and assets, {len(VIDEOS)} H.264 videos, RoboMemory intro, one-page CV")
+    print(f"PASS: {len(TABLES)} paper tables, publication links and assets, {len(VIDEOS)} H.264 videos, RoboMemory intro, two-page CV")
