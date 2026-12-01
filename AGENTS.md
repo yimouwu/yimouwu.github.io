@@ -106,7 +106,7 @@ the surrounding file (2-space indentation in HTML/CSS/JS).
 ## PROJECT_MEMORY
 
 - Branch: `main`.
-- Last-known-good site commit: `b460524015ac2e8fa8920fa06b4ef17fecc5718b`.
-- In progress: The Times New Roman CV passed local verification. Verify the published PDF matches.
-- Next command on resume: `curl -fsSL https://yimouwu.com/CV/resume.pdf | cmp CV/resume.pdf -`.
+- Last-known-good site commit: `19ba275ec46e257c03caa6536faa36e067377bc1`.
+- In progress: None. The two-page Times New Roman CV is verified on the custom domain.
+- Next command on resume: `git status --short --branch`.
 - Open blockers: Future VPGGT point-cloud demos need exported scenes. The Hugging Face link can be added after weights are published.
