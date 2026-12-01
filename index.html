@@ -126,9 +126,8 @@
 
         <div class="pub-item pub-featured">
           <div class="pub-media">
-            <a href="vpggt/#demos" class="pub-preview" aria-label="Watch the VPGGT reconstruction demos">
-              <img src="vpggt/static/videos/factory-tartanair-v2.jpg" alt="" loading="lazy" />
-              <span class="pub-preview-play" aria-hidden="true">▶</span>
+            <a href="vpggt/" class="pub-preview" aria-label="VPGGT project page">
+              <img class="pub-overview" src="vpggt/static/images/overview.png" alt="" loading="lazy" />
             </a>
           </div>
           <div class="pub-info">
@@ -150,7 +149,9 @@
           <div class="pub-media">
             <a href="assets/images/publication/omnipiano/featured-fur-elise.mp4" class="pub-preview"
                aria-label="Play the OmniPiano Für Elise demo" onclick="openVideoModal(this.href); return false;">
-              <img src="assets/images/publication/omnipiano/featured-fur-elise.jpg" alt="" loading="lazy" />
+              <video id="omnipiano-preview" src="assets/images/publication/omnipiano/featured-fur-elise.mp4"
+                     poster="assets/images/publication/omnipiano/featured-fur-elise.jpg"
+                     muted loop playsinline preload="none" aria-hidden="true"></video>
               <span class="pub-preview-play" aria-hidden="true">▶</span>
             </a>
           </div>

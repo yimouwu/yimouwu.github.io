@@ -292,6 +292,7 @@ ul  { list-style: none; }
   display: block;
 }
 .pub-preview { display: block; position: relative; height: 100%; }
+.pub-media .pub-overview { object-fit: contain; background: #fff; }
 .pub-preview:focus-visible { outline: 2px solid white; outline-offset: -4px; }
 .pub-preview-play {
   position: absolute;

@@ -23,6 +23,53 @@ async function inspectMedia(video, muted) {
   }, muted, { timeout: 10000 });
 }
 
+async function checkProjectLayout(page) {
+  const authors = await page.locator('.authors a').evaluateAll(links => links.map(link => ({
+    url: link.href,
+    weight: getComputedStyle(link).fontWeight,
+    color: getComputedStyle(link).color,
+  })));
+  assert.deepEqual(authors.map(author => author.url), [
+    'https://yimouwu.com/',
+    'https://wrld.github.io/',
+    'https://www4.mae.cuhk.edu.hk/peoples/liu-yun-hui/',
+    'https://www.surgery.cuhk.edu.hk/profile.asp?alias=lizheng',
+  ]);
+  assert.ok(authors.every(author => author.weight === '400' && author.color === authors[0].color));
+  const prc = page.getByRole('img', { name: 'Prior Residual Connection', exact: true });
+  assert.equal(await prc.getAttribute('src'), 'static/images/prior_connection.png');
+  await prc.scrollIntoViewIfNeeded();
+  assert.equal(await prc.evaluate(async image => {
+    await image.decode();
+    return image.naturalHeight;
+  }), 1032);
+
+  for (const [child, section] of [
+    ['#dilution .fig', '#dilution .section-inner'],
+    ['#pose-corruption-table', '#method .section-inner'],
+  ]) {
+    const outer = await page.locator(section).boundingBox();
+    const inner = await page.locator(child).boundingBox();
+    assert.ok(Math.abs(outer.x + outer.width / 2 - inner.x - inner.width / 2) <= 1, child);
+  }
+}
+
+async function checkPreview(page, checkLoop = false) {
+  const video = page.locator('#omnipiano .pub-preview video');
+  await video.scrollIntoViewIfNeeded();
+  assert.ok(await video.evaluate(el => el.muted && el.loop && el.playsInline && !el.controls));
+  const element = await video.elementHandle();
+  await page.waitForFunction(el => !el.paused && el.currentTime > 0.15, element);
+  if (checkLoop) {
+    await video.evaluate(async el => {
+      const sought = new Promise(resolve => el.addEventListener('seeked', resolve, { once: true }));
+      el.currentTime = el.duration - 0.5;
+      await sought;
+    });
+    await page.waitForFunction(el => !el.paused && el.currentTime < 1, element);
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   const issues = [];
@@ -52,6 +99,8 @@ async function inspectMedia(video, muted) {
   }
   await page.reload({ waitUntil: 'domcontentloaded' });
   await screenshot(page, 'project-desktop');
+  await checkProjectLayout(page);
+  await screenshot(page.locator('#dilution .fig'), 'prior-dilution');
   await page.locator('summary').filter({ hasText: 'Camera and depth coverage' }).click();
   for (const img of await page.locator('img').all()) {
     await img.scrollIntoViewIfNeeded();
@@ -73,16 +122,23 @@ async function inspectMedia(video, muted) {
   await inspectMedia(demos[0], true);
   await phone.reload({ waitUntil: 'domcontentloaded' });
   await screenshot(phone, 'project-mobile');
+  await checkProjectLayout(phone);
   const wrap = phone.locator('#pose-tum-c3vd').locator('..');
   assert.ok(await wrap.evaluate(el => el.scrollWidth > el.clientWidth));
   assert.ok(await wrap.evaluate(el => { el.scrollLeft = 300; return el.scrollLeft > 0; }));
   await phone.locator('summary').filter({ hasText: 'Full Sewerage and Ocean results' }).tap();
   await phone.locator('#pose-tartanair').waitFor({ state: 'visible' });
 
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(origin + '/#omnipiano', { waitUntil: 'domcontentloaded' });
   if (await page.locator(`img[src="${optionalBlogCover.slice(1)}"]`).isHidden()) {
     await page.locator('.blog-media-placeholder').waitFor({ state: 'visible' });
   }
+  const cover = page.locator('a.pub-preview[href="vpggt/"] img');
+  assert.equal(await cover.getAttribute('src'), 'vpggt/static/images/overview.png');
+  assert.equal(await cover.evaluate(async el => { await el.decode(); return el.naturalWidth; }), 1510);
+  await screenshot(cover, 'vpggt-cover');
+  await checkPreview(page, true);
   const preview = page.locator('#omnipiano .pub-preview');
   await preview.scrollIntoViewIfNeeded();
   await screenshot(page.locator('#omnipiano'), 'omni-card');
@@ -97,13 +153,25 @@ async function inspectMedia(video, muted) {
   await modal.waitFor({ state: 'hidden' });
   assert.ok(await preview.evaluate(el => el === document.activeElement));
 
+  await phone.emulateMedia({ reducedMotion: 'no-preference' });
   await phone.goto(origin + '/#omnipiano', { waitUntil: 'domcontentloaded' });
+  await checkPreview(phone);
   await phone.locator('#omnipiano .pub-preview').tap();
   await inspectMedia(phone.locator('#modal-video'), false);
   await phone.getByRole('button', { name: 'Close demo' }).tap();
   assert.equal(await phone.locator('#video-modal').isVisible(), false);
 
+  await phone.emulateMedia({ reducedMotion: 'reduce' });
+  const phonePreview = phone.locator('#omnipiano .pub-preview video');
+  await phone.waitForFunction(el => el.paused, await phonePreview.elementHandle());
+  await phone.reload({ waitUntil: 'load' });
+  assert.ok(await phonePreview.evaluate(el => el.paused && el.currentTime === 0));
+  await phone.locator('#omnipiano .pub-preview').tap();
+  const phoneModalVideo = phone.locator('#modal-video');
+  await phone.waitForFunction(el => !el.paused && !el.muted && el.currentTime > 0, await phoneModalVideo.elementHandle());
+  await phone.getByRole('button', { name: 'Close demo' }).tap();
+
   assert.deepEqual(issues, []);
   await browser.close();
-  console.log('PASS: desktop and mobile playback and seeking, responsive tables, dark mode modal, no local errors');
+  console.log('PASS: VPGGT cover, author links, figures and centering; OmniPiano muted loop, reduced motion and audio modal; existing publication checks');
 })().catch(error => { console.error(error); process.exit(1); });

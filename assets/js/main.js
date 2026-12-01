@@ -138,6 +138,26 @@ function toggleAbstract(btn) {
 })();
 
 
+/* PUBLICATION VIDEO PREVIEW */
+const omniPianoPreview = document.getElementById('omnipiano-preview');
+if (omniPianoPreview) {
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function updatePreviewPlayback() {
+    if (motionPreference.matches) {
+      omniPianoPreview.pause();
+      return;
+    }
+
+    omniPianoPreview.play().catch(function() {
+      // The poster still opens the full demo if the browser blocks autoplay.
+    });
+  }
+
+  updatePreviewPlayback();
+  motionPreference.addEventListener('change', updatePreviewPlayback);
+}
+
 /* VIDEO MODAL */
 let videoModalTrigger;
 

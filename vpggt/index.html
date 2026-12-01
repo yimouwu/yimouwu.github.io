@@ -62,33 +62,36 @@
     .topbar-links a:hover { color: var(--text); text-decoration: none; }
 
     /* HERO */
-    #hero { padding: 42px 24px 34px; text-align: center; border-bottom: 1px solid var(--border); }
+    #hero {
+      padding: 44px 24px 34px; text-align: center; border-bottom: 1px solid var(--border);
+      background: radial-gradient(ellipse at 50% 0, #eef0fa, transparent 72%);
+    }
     .hero-inner { max-width: var(--max-w); margin: 0 auto; }
-    h1.paper-title {
-      font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 700;
-      line-height: 1.22; letter-spacing: -0.03em; color: var(--text); margin-bottom: 10px;
+    .paper-title { color: var(--text); font-weight: 700; line-height: 1.15; }
+    .paper-mark {
+      display: block; margin-bottom: 12px;
+      font-size: clamp(2.75rem, 7vw, 4.25rem); letter-spacing: -0.065em;
+      color: #393c76;
     }
-    h1.paper-title span.accent { color: var(--accent); }
-    .paper-subtitle { font-size: 0.95rem; color: var(--text-dim); margin-bottom: 19px; font-weight: 400; }
-    .authors { font-size: 0.95rem; color: var(--text-dim); margin-bottom: 8px; line-height: 2; }
-    .authors a { color: var(--text); font-weight: 500; }
-    .authors a:hover { color: var(--accent); text-decoration: none; }
-    .author-me { color: var(--accent-dark); font-weight: 700; }
-    sup { font-size: 0.6em; }
-    .affiliations { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 20px; }
-
-    /* buttons */
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 15px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 20px; border-radius: 8px; font-size: 0.88rem; font-weight: 500;
-      transition: all 0.2s; border: 1.5px solid transparent;
+    .paper-name {
+      display: block; font-size: clamp(1.35rem, 3.6vw, 2.1rem);
+      letter-spacing: -0.035em; text-wrap: balance;
     }
-    .btn-primary { background: var(--text); color: #fff; border-color: var(--text); }
-    .btn-primary:hover { background: #1e293b; text-decoration: none; }
-    .btn-secondary { background: var(--bg); color: var(--text); border-color: var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-    .btn-secondary:hover { border-color: var(--text); text-decoration: none; }
+    .paper-subtitle { font-size: 0.95rem; color: var(--text-dim); margin: 10px 0 20px; }
+    .authors { font-size: clamp(0.95rem, 2vw, 1.08rem); line-height: 1.8; text-wrap: balance; }
+    .authors span { display: inline-block; white-space: nowrap; }
+    .authors a { color: #295ea2; font-weight: 400; }
+    .authors sup, .affiliations sup { color: var(--text-dim); font-size: 0.72em; }
+    .affiliations { font-size: 0.9rem; color: var(--text-dim); margin: 5px 0 20px; }
+    .affiliations span { display: block; font-size: 0.8rem; }
 
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
+    .btn { padding: 7px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 500; border: 1px solid; }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: #393c76; color: #fff; border-color: #393c76; }
+    .btn-primary:hover { background: #2c2f60; }
+    .btn-secondary { background: var(--bg); color: #393c76; border-color: #c8cbe0; }
+    .btn-secondary:hover { background: #eef0fa; }
     .weight-status { font-size: 0.82rem; color: var(--text-dim); }
 
     /* Demos */
@@ -127,6 +130,8 @@
     /* figures */
     .fig { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); margin: 24px 0; background: var(--bg); }
     .fig img { width: 100%; height: auto; display: block; }
+    #dilution .fig { max-width: 744px; margin-inline: auto; }
+    .prc-figure { max-width: 310px; margin: 0 auto 24px; }
     .fig-caption { font-size: 0.8rem; color: var(--text-muted); padding: 12px 18px; border-top: 1px solid var(--border); background: var(--bg-2); line-height: 1.6; text-align: left; }
     .fig-caption strong { color: var(--text-dim); }
     .method-text { font-size: 0.98rem; color: var(--text-dim); line-height: 1.8; max-width: 900px; margin-bottom: 16px; }
@@ -151,6 +156,8 @@
     .table-caption { font-size: 0.8rem; color: var(--text-muted); margin: 8px 2px 0; line-height: 1.6; }
 
     .table-caption { color: var(--text-dim); }
+    .pose-profile { max-width: 520px; margin: 20px auto; }
+    .pose-profile .table-wrap { margin: 0; }
     .table-wrap:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
     .result-details { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); margin: 14px 0; }
     .result-details summary { padding: 12px 16px; cursor: pointer; color: var(--accent-dark); font-weight: 600; }
@@ -175,7 +182,6 @@
     #footer a { color: var(--text-muted); } #footer a:hover { color: var(--accent); }
 
     @media (max-width: 640px) {
-      h1.paper-title { font-size: 1.65rem; }
       #hero { padding-top: 32px; padding-bottom: 30px; }
       #topbar, #hero, .section { padding-left: 16px; padding-right: 16px; }
       .topbar-inner, .topbar-links { gap: 12px; }
@@ -204,20 +210,21 @@
 
   <section id="hero">
     <div class="hero-inner">
-      <h1 class="paper-title">
-        <span class="accent">VPGGT</span>: Deep Prior Learning<br>for Embodied Perception
+      <h1 class="paper-title" aria-label="VPGGT: Deep Prior Learning for Embodied Perception">
+        <span class="paper-mark">VPGGT</span>
+        <span class="paper-name">Deep Prior Learning for Embodied Perception</span>
       </h1>
       <p class="paper-subtitle">Vision-Prior Geometry Grounded Transformer</p>
 
       <p class="authors">
-        <a href="https://yimouwu.github.io" class="author-me">Yimou Wu</a><sup>1</sup>,
-        Jiaxin Guo<sup>1</sup>,
-        Yun-hui Liu<sup>1,*</sup>,
-        <a href="https://www.surgery.cuhk.edu.hk/profile.asp?alias=lizheng" target="_blank">Zheng Li</a><sup>1,*</sup>
+        <span><a href="https://yimouwu.com/">Yimou Wu</a>,</span>
+        <span><a href="https://wrld.github.io/">Jiaxin Guo</a>,</span>
+        <span><a href="https://www4.mae.cuhk.edu.hk/peoples/liu-yun-hui/">Yun-hui Liu</a><sup>†</sup>,</span>
+        <span><a href="https://www.surgery.cuhk.edu.hk/profile.asp?alias=lizheng">Zheng Li</a><sup>†</sup></span>
       </p>
       <p class="affiliations">
-        <sup>1</sup>The Chinese University of Hong Kong &nbsp;&nbsp;
-        <sup>*</sup>Corresponding authors
+        The Chinese University of Hong Kong
+        <span><sup>†</sup> Corresponding authors</span>
       </p>
 
       <div class="btn-row">
@@ -339,7 +346,7 @@
         $\kappa_M = \tfrac{M_{\mathrm{out}} - M_0}{M_{\mathrm{prior}} - M_0}$, with dilution $\mathcal{D}_M = 1 - \kappa_M$.
       </p>
 
-      <div class="fig" style="max-width:744px;">
+      <div class="fig">
         <a class="figure-link" href="static/images/prior-dilution.png"><img src="static/images/prior-dilution.png" alt="Enlarge prior dilution during camera refinement" width="744" height="355" loading="lazy" /></a>
         <div class="fig-caption">
           <strong>Prior dilution during camera refinement.</strong> A0 is released OmniVGGT; A1 uses the same checkpoint
@@ -394,13 +401,13 @@
             operator. PRC adds <strong>no parameters</strong> and leaves the computation unchanged when camera priors are absent.
           </p>
         </div>
-        <div class="fig" style="margin-top:0;">
-          <img src="static/images/prior-residual-connection.png" alt="Prior Residual Connection" width="497" height="718" loading="lazy" />
-          <div class="fig-caption">
+        <figure class="fig prc-figure">
+          <img src="static/images/prior_connection.png" alt="Prior Residual Connection" width="710" height="1032" loading="lazy" />
+          <figcaption class="fig-caption">
             <strong>Prior Residual Connection.</strong> PRC retains feature-level conditioning and supplies aligned camera
             priors as the state from which subsequent residual updates are predicted.
-          </div>
-        </div>
+          </figcaption>
+        </figure>
       </div>
 
       <h3 class="sub-heading">Metric Global Attention (MGA)</h3>
@@ -420,20 +427,22 @@
         independently. Each training item uses either the clean trajectory or one of four fixed corrupted versions,
         consistently across its views.
       </p>
-      <div class="table-wrap" style="max-width:520px;">
-        <table class="rtab">
-          <thead>
-            <tr><th>Training data</th><th>Translation</th><th>Rotation</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>TartanAir</td><td>Time-dependent</td><td>Time-dependent</td></tr>
-            <tr><td>TUM RGB-D</td><td>Time-dependent</td><td>Time-dependent</td></tr>
-            <tr><td>Virtual KITTI 2</td><td>Step-dependent</td><td>Time-dependent</td></tr>
-            <tr><td>C3VD</td><td>Independent</td><td>Independent</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="table-caption">Pose-corruption profiles. Drift is applied to relative-motion increments.</p>
+      <figure class="pose-profile" id="pose-corruption-table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Pose corruption profiles">
+          <table class="rtab">
+            <thead>
+              <tr><th>Training data</th><th>Translation</th><th>Rotation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>TartanAir</td><td>Time-dependent</td><td>Time-dependent</td></tr>
+              <tr><td>TUM RGB-D</td><td>Time-dependent</td><td>Time-dependent</td></tr>
+              <tr><td>Virtual KITTI 2</td><td>Step-dependent</td><td>Time-dependent</td></tr>
+              <tr><td>C3VD</td><td>Independent</td><td>Independent</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="table-caption">Pose-corruption profiles. Drift is applied to relative-motion increments.</figcaption>
+      </figure>
     </div>
   </section>
 
