@@ -105,7 +105,7 @@ the surrounding file (2-space indentation in HTML/CSS/JS).
 ## PROJECT_MEMORY
 
 - Branch: `main`.
-- Last-known-good site commit: `7ca9a6309086b1a323437a4a462fc2a3916fbccd`.
-- In progress: None. The VPGGT and OmniPiano updates are live on GitHub Pages.
+- Last-known-good site commit: `a6ec780dd01d6fc73d9c3c1b9c87776c9e1a809d`.
+- In progress: None. The VPGGT presentation and OmniPiano motion preview are live on GitHub Pages.
 - Next command on resume: `git status --short --branch`.
 - Open blockers: Future VPGGT point-cloud demos need exported scenes. The Hugging Face link can be added after weights are published.
