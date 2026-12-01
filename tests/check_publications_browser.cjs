@@ -161,10 +161,15 @@ async function checkPublicationDemo(page, id, tap = false) {
   const contribution = page.locator('#open-source');
   assert.ok(await contribution.isVisible());
   assert.match(await contribution.innerText(), /Contributor/);
-  assert.equal(await contribution.getByRole('link', { name: 'Embodied-AI-Guide' }).getAttribute('href'),
+  assert.equal(await contribution.getByRole('link', { name: 'Embodied-AI-Guide', exact: true }).getAttribute('href'),
     'https://github.com/TianxingChen/Embodied-AI-Guide');
   const stars = contribution.locator('a[href$="/stargazers"]');
   assert.equal(await stars.getAttribute('href'), 'https://github.com/TianxingChen/Embodied-AI-Guide/stargazers');
+  const staticPage = await browser.newPage({ javaScriptEnabled: false });
+  await staticPage.goto(origin + '/#open-source', { waitUntil: 'domcontentloaded' });
+  const staticBadge = staticPage.getByRole('link', { name: '17.1k GitHub stars for Embodied-AI-Guide' });
+  assert.match(await staticBadge.innerText(), /★\s*17\.1k stars/);
+  await staticPage.close();
   const badgePage = await browser.newPage();
   const api = 'https://api.github.com/repos/TianxingChen/Embodied-AI-Guide';
   for (const status of [200, 403]) {
@@ -178,7 +183,9 @@ async function checkPublicationDemo(page, id, tap = false) {
       badgePage.goto(origin, { waitUntil: 'domcontentloaded' }),
     ]);
     const badge = badgePage.locator('#open-source a[href$="/stargazers"]');
-    await badge.getByText(status === 200 ? '23,456' : 'GitHub stars', { exact: true }).waitFor();
+    const count = status === 200 ? '23,456' : '17.1k';
+    await badge.getByText(count + ' stars', { exact: true }).waitFor();
+    assert.equal(await badge.getAttribute('aria-label'), count + ' GitHub stars for Embodied-AI-Guide');
     await badgePage.unroute(api);
   }
   await badgePage.close();

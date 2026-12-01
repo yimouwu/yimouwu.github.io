@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,enumitem}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Yimou (Kevin) Wu - Research CV},pdfauthor={Yimou Wu}}
+\hypersetup{pdftitle={Yimou Wu - Research CV},pdfauthor={Yimou Wu}}
 \renewcommand{\familydefault}{\sfdefault}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -12,9 +12,7 @@
 \raggedright
 \urlstyle{same}
 \newcommand{\divider}{\enspace\textbar\enspace}
-\newlength{\sectiongap}
-\setlength{\sectiongap}{12pt}
-\newcommand{\cvsection}[1]{\par\addvspace{\sectiongap}%
+\newcommand{\cvsection}[1]{\par\addvspace{12pt}%
   {\small\bfseries\textls[110]{\MakeUppercase{#1}}}\par\nobreak
   \vspace{2pt}\hrule height 0.4pt\vspace{6pt}}
 \newcommand{\paper}[4]{\par\addvspace{10pt}%
@@ -27,7 +25,7 @@
   itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt]}{\end{itemize}}
 \begin{document}
 
-{\fontsize{28}{30}\selectfont\bfseries Yimou (Kevin) Wu}\hfill
+{\fontsize{28}{30}\selectfont\bfseries Yimou Wu}\hfill
 \href{mailto:yimouwu@link.cuhk.edu.hk}{yimouwu@link.cuhk.edu.hk}\par
 MPhil student in robotics, The Chinese University of Hong Kong\hfill
 \href{https://yimouwu.com}{yimouwu.com}\par
@@ -42,7 +40,7 @@ MPhil in Surgery (robotics), Faculty of Medicine. Advisor: Prof. Zheng Li.\par\v
 BEng in Computer Science and Engineering, School of Data Science.\par\vspace{4pt}
 \textbf{University of California, Berkeley}\hfill Visiting Student\par
 
-\cvsection{Selected research}
+\cvsection{Research}
 \paper{https://arxiv.org/abs/2610.05531v1}{Deep Prior Learning for Embodied Perception (VPGGT)}
   {\textbf{First author}\divider arXiv preprint, 2026\hfill\href{https://yimouwu.com/vpggt/}{Project page}}
   {\me, J. Guo, Y.-h. Liu, Z. Li}
@@ -79,10 +77,6 @@ the full system raised average task success from \textbf{44.0\% to 70.5\%} with 
 Qwen2.5-VL-72B backbone.\par
 
 \newpage
-\setlength{\sectiongap}{8pt}
-{\large\bfseries Yimou (Kevin) Wu}\hfill {\small Research CV\divider 2 / 2}\par
-
-\cvsection{Additional research}
 \paper{https://arxiv.org/abs/2611.00243}{OmniPiano: Diverse Dexterous Piano-Playing Challenges for Standard, Robust, Safe, and Multi-Agent RL}
   {\textbf{Co-author}\divider arXiv preprint, 2026\hfill
    \href{https://sail-research-lab.github.io/omnipiano/}{Project page}}
@@ -105,7 +99,8 @@ with \textbf{receding-horizon model predictive control} to plan and test capture
 under wave-induced motion.\par
 
 \cvsection{Open source}
-\entry{\href{https://github.com/TianxingChen/Embodied-AI-Guide}{Embodied-AI-Guide}}{Contributor}
+\entry{\href{https://github.com/TianxingChen/Embodied-AI-Guide}{Embodied-AI-Guide}}
+  {Contributor\divider\href{https://github.com/TianxingChen/Embodied-AI-Guide/stargazers}{17.1k GitHub stars}}
 Community-maintained guide to embodied AI, from robot simulation to learning-based control.\par
 
 \cvsection{Teaching and service}
@@ -120,7 +115,7 @@ The Chinese University of Hong Kong, Shenzhen\par
 \textbf{Peer Advisor Award}, School of Data Science, CUHK-Shenzhen\hfill 2023\par
 
 \cvsection{Technical skills}
-\textbf{Robot control}\divider State estimation, Kalman filtering, model predictive control, ROS\par
 \textbf{Perception and learning}\divider 3D reconstruction, camera pose estimation, multi-agent RL\par
+\textbf{Robot control}\divider State estimation, Kalman filtering, model predictive control, ROS\par
 \textbf{Programming and tools}\divider Python, C/C++, MATLAB, PyTorch, CUDA, Linux, Git\par
 \end{document}

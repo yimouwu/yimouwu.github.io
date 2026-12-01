@@ -150,7 +150,7 @@ function toggleAbstract(btn) {
     badge.querySelector('.stars-count').textContent = formatted;
     badge.setAttribute('aria-label', formatted + ' GitHub stars for Embodied-AI-Guide');
   } catch {
-    // The static link still opens the repository's stargazers when GitHub is unavailable.
+    // Keep the published count and stargazers link when GitHub is unavailable.
   }
 })();
 

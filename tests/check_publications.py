@@ -157,6 +157,11 @@ def check_cv():
     assert re.search(r"(?m)^The Chinese University of Hong Kong, Shenzhen\s+Shenzhen\b", cv)
     assert "Outstanding Graduate, School of Data Science, CUHK-Shenzhen" in cv
     pages = [" ".join(page.split()) for page in cv.split("\f") if page.strip()]
+    assert pages[0].startswith("Yimou Wu ")
+    assert "(Kevin)" not in cv and "(Kevin)" not in info
+    assert re.findall(r"(?m)^RESEARCH[ \t]*$", cv) == ["RESEARCH"]
+    assert not re.search(r"(?i)additional research|selected research|2\s*/\s*2", cv)
+    assert pages[1].startswith("OmniPiano:")
     featured = ("Deep Prior Learning for Embodied Perception", "RoboMemory: A Brain-inspired")
     other = ("OmniPiano: Diverse Dexterous", "Particle importance analysis:",
              "Neural Network Aided Kalman Filtering")
@@ -166,6 +171,8 @@ def check_cv():
     assert "First author" in pages[0] and "Co-first author" in pages[0]
     assert pages[1].count("Co-author") == 2 and "First author" in pages[1]
     assert "Embodied-AI-Guide" in pages[1] and "Contributor" in pages[1]
+    assert "Contributor | 17.1k GitHub stars" in pages[1]
+    assert pages[1].index("Perception and learning") < pages[1].index("Robot control")
 
 
 

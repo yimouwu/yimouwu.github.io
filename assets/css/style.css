@@ -502,15 +502,19 @@ ul  { list-style: none; }
 .stars-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.25em;
-  padding: 0.08em 0.5em;
-  border: 1px solid currentColor;
-  border-radius: 0.4em;
+  gap: 0.35em;
+  padding: 0.1em 0.55em;
+  border: 1px solid var(--gold-bdr);
+  border-radius: 1em;
+  background: var(--gold-bg);
   font-size: 0.86em;
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
   vertical-align: middle;
 }
+.stars-icon { color: var(--brown); }
+[data-theme="dark"] .stars-badge { color: #c7c0af; }
+[data-theme="dark"] .stars-icon { color: #d4aa58; }
 .stars-badge:hover, .stars-badge:focus-visible { text-decoration: underline; }
 
 .blog-excerpt, .open-source-description {
