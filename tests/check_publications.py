@@ -189,8 +189,17 @@ def check_cv():
     assert "Jan 2026–May 2026" in pages[1]
     assert re.search(r"INTERNSHIP EXPERIENCE.*Shenzhen Institute of Artificial Intelligence and Robotics "
                      r"for Society May 2024–Nov 2024.*ByteDance Dec 2023–Feb 2024", pages[1])
-    assert re.search(r"SKILLSET Languages & Tools.*Machine Learning & Robotics.*"
-                     r"Visual foundation model training and fine-tuning.*3D reconstruction", pages[1])
+    assert re.search(r"SKILLSET AI agents for research and software development\. Languages & Tools.*"
+                     r"ML & Robotics.*Vision foundation model training.*3D reconstruction", pages[1])
+    assert re.search(r"(?m)^Languages & Tools\. [^\n]+\nML & Robotics\.", cv)
+    assert "CasADi" not in cv
+    for award, date in (
+        ("Outstanding Graduate", "May 2025"),
+        ("Second Prize", "Jan 2023"),
+        ("Peer Advisor Award", "Dec 2024"),
+    ):
+        assert re.search(rf"(?m)^{award}[^\n]+{date} \(approx\.\)$", cv)
+    assert "Peer Advisor Award, School of Data Science, 2024" in home
     assert "ByteDance" not in home
 
 
