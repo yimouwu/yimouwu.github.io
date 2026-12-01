@@ -162,6 +162,12 @@ def check_cv():
     assert pages[0].startswith("Yimou Wu ")
     assert "(Kevin)" not in cv and "(Kevin)" not in info
     assert re.findall(r"(?m)^RESEARCH EXPERIENCE[ \t]*$", cv) == ["RESEARCH EXPERIENCE"]
+    home = (ROOT / "index.html").read_text()
+    interests = re.search(r'<p class="hero-intro" id="research-interests">\s*([^<]+)</p>', home)
+    assert interests, "Missing research interests on the homepage"
+    statement = " ".join(interests[1].split())
+    assert re.search(r"EDUCATION.*Visiting Student Research interests\. " + re.escape(statement)
+                     + r" RESEARCH EXPERIENCE", pages[0])
     assert not re.search(r"(?i)additional research|selected research|2\s*/\s*2", cv)
     assert pages[1].startswith("OmniPiano:")
     featured = ("Deep Prior Learning for Embodied Perception", "RoboMemory: A Brain-inspired")

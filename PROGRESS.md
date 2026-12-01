@@ -70,3 +70,10 @@
 - Local result. The full browser suite passed on desktop and mobile. Chrome rendered the selected oranges with 4.74:1 contrast on white and 10.26:1 on dark. Both appearances were visually checked.
 - Cache check. Pages run `46598406810` succeeded and the new stylesheet was available with a query string. Chrome still received the previous colors because the unversioned CSS was cached by Cloudflare for four hours. Add a stylesheet version query and re-run the same live Chrome color check at `https://yimouwu.com` with no test-side cache overrides.
 - Published result. Color commit `af6be13` and stylesheet URL commit `7ea07586957edbab3d830bd6cb3512ed679034d1` reached origin/main. GitHub Pages run `46598626935` succeeded. Chrome opened the standard homepage URL and verified both orange colors with 4.74:1 and 10.26:1 contrast respectively.
+
+## Research interests on the CV and homepage
+
+- Baseline `bd1b3d3`. The homepage introduces the research topics and the CV goes from Education straight into Research Experience.
+- Acceptance before editing. Build with `latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir="$cv_build" CV/resume.tex`, then run `python3 tests/check_publications.py` to verify identical research-interest text in the two formats, after Education and before Research Experience on page one. Require two pages and all existing publication and CV checks. Run `pdftoppm -scale-to 1000 -png CV/resume.pdf "$cv_build/page"` and inspect both pages.
+- Browser and deployment acceptance. Run `SITE_ORIGIN=http://127.0.0.1:8766 node tests/check_publications_browser.cjs` and repeat on the custom domain. Confirm the public homepage copy and compare the public PDF byte for byte with the reviewed copy.
+- Local result. The new assertion failed on baseline as expected. With the research paragraph, the first build ran to three pages. Consolidating the header links and removing the redundant research tagline restored two pages without reducing the font size. Static checks and the desktop/mobile browser suite passed. Both PDF pages and the homepage bio were visually checked.
