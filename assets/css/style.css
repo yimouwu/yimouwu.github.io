@@ -157,6 +157,15 @@ ul  { list-style: none; }
   margin-top: 20px;
 }
 
+.hero-opportunities {
+  margin-top: 12px;
+  color: #9f3f3f;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.hero-opportunities span { display: inline-block; }
+
 .link-txt {
   font-size: 0.88rem;
   font-weight: 500;
@@ -555,6 +564,7 @@ ul  { list-style: none; }
 [data-theme="dark"] .nav-links a:hover { color: #fff !important; }
 [data-theme="dark"] #theme-toggle { color: #aaa !important; border-color: rgba(255,255,255,0.2) !important; }
 [data-theme="dark"] .hero-intro  { color: #ccc !important; }
+[data-theme="dark"] .hero-opportunities { color: #e39a96; }
 [data-theme="dark"] .link-txt    { color: #7aaddf !important; }
 [data-theme="dark"] .hero-prof-link { color: #7aaddf !important; }
 [data-theme="dark"] .section-title { color: #eee !important; }

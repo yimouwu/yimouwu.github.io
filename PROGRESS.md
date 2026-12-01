@@ -54,3 +54,10 @@
 - Deployment acceptance. Push `main`, wait for Pages to publish, and compare the PDF served at `https://yimouwu.com/CV/resume.pdf` with the reviewed copy.
 - Local result. The updated static test failed against the old font as expected, then passed after the XeLaTeX build. `pdffonts` shows embedded Times New Roman regular, bold and italic only. All six main headings measure 9.786 pt in PDF text bounds with the same 11 pt font setting. Both rendered pages were inspected, and the source and PDF preserve the two-page layout.
 - Published result. Content commit `19ba275ec46e257c03caa6536faa36e067377bc1` reached origin/main. Pages run `46594815407` completed successfully. The live CV matched the reviewed PDF byte for byte (SHA-256 `f8e0eb0c7e9f8b496f22639e890881bfa470948c0e47caa6b95a89ab6df835bb`).
+
+## Homepage opportunities and CV skills removal
+
+- Baseline `50e5c2a`. The bio has no opportunities notice and the CV ends with Technical Skills.
+- Acceptance before editing. Build with `latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir="$cv_build" CV/resume.tex`, copy the PDF into place, and run `python3 tests/check_publications.py`. Require two pages, the existing Times New Roman checks, and no Technical Skills section or its three labels. Render both pages with `pdftoppm -scale-to 960 -png CV/resume.pdf "$cv_build/page"`.
+- Browser and deployment acceptance. Run `SITE_ORIGIN=http://127.0.0.1:8766 node tests/check_publications_browser.cjs` locally and repeat on the custom domain after Pages publishes. Require both opportunities immediately under the profile links, readable accent colors in both themes, and a wrapped notice within the bio on mobile. Compare the served PDF with the reviewed copy.
+- Local result. The new CV assertion caught the previous skills section, then passed after rebuilding. Both pages were visually checked at 960 px. The browser suite passed at 1365 px and 390 px. The notice sits below the bio links, displays on a single line on desktop, wraps into two lines on mobile, and has a theme-specific red accent.

@@ -178,7 +178,9 @@ def check_cv():
     assert pages[1].count("Co-author") == 2 and "First author" in pages[1]
     assert "Embodied-AI-Guide" in pages[1] and "Contributor" in pages[1]
     assert "Contributor | 17.1k GitHub stars" in pages[1]
-    assert pages[1].index("Perception and learning") < pages[1].index("Robot control")
+    assert all(label not in cv for label in (
+        "TECHNICAL SKILLS", "Perception and learning", "Robot control", "Programming and tools",
+    ))
 
 
 

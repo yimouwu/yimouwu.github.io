@@ -155,6 +155,11 @@ async function checkPublicationDemo(page, id, tap = false) {
 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(origin + '/#omnipiano', { waitUntil: 'domcontentloaded' });
+  const opportunities = page.locator('.hero-links + .hero-opportunities');
+  const opportunitiesText = 'Seeking PhD or RA positions for Fall 2027. Open to internships.';
+  assert.equal((await opportunities.innerText()).replace(/\s+/g, ' ').trim(), opportunitiesText);
+  const lightColor = await opportunities.evaluate(element => getComputedStyle(element).color);
+  await screenshot(page.locator('#bio'), 'bio-light');
   assert.equal(await page.locator('a[href="#blog"]').count(), 0);
   assert.equal(await page.locator('#blog').isVisible(), false);
   assert.match(await page.locator('.hero-intro').last().innerText(), /B\.Eng\. at CUHK-Shenzhen/);
@@ -202,6 +207,8 @@ async function checkPublicationDemo(page, id, tap = false) {
   await screenshot(page.locator('#omnipiano'), 'omni-card');
   await page.locator('#theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  assert.notEqual(await opportunities.evaluate(element => getComputedStyle(element).color), lightColor);
+  await screenshot(page.locator('#bio'), 'bio-dark');
   await preview.click();
   const modal = page.getByRole('dialog', { name: 'Publication demo' });
   await modal.waitFor({ state: 'visible' });
@@ -217,6 +224,14 @@ async function checkPublicationDemo(page, id, tap = false) {
 
   await phone.emulateMedia({ reducedMotion: 'no-preference' });
   await phone.goto(origin + '/#omnipiano', { waitUntil: 'domcontentloaded' });
+  const mobileOpportunities = phone.locator('.hero-opportunities');
+  assert.equal((await mobileOpportunities.innerText()).replace(/\s+/g, ' ').trim(), opportunitiesText);
+  assert.ok(await mobileOpportunities.evaluate(element => element.scrollWidth <= element.clientWidth));
+  const opportunityLines = await mobileOpportunities.locator('span').all();
+  const firstLine = await opportunityLines[0].boundingBox();
+  const secondLine = await opportunityLines[1].boundingBox();
+  assert.ok(secondLine.y > firstLine.y, 'Opportunity sentences should wrap on mobile');
+  await screenshot(phone.locator('#bio'), 'bio-mobile');
   await checkPreview(phone);
   await phone.locator('#omnipiano .pub-preview').tap();
   await inspectMedia(phone.locator('#modal-video'), false);
