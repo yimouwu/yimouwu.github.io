@@ -89,10 +89,11 @@ def check_assets(project, home):
         "https://sail-research-lab.github.io/omnipiano/",
         "vpggt/#demos",
         "https://github.com/TianxingChen/Embodied-AI-Guide",
-        "CV/resume.pdf",
         ROBO_DEMO,
     ):
         assert expected in urls, expected
+
+    assert "CV/resume.pdf" in {urlsplit(url).path for url in home.urls}
 
     for name in project.urls:
         url = urlsplit(name)

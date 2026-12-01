@@ -194,7 +194,8 @@ async function checkPublicationDemo(page, id, tap = false) {
     await badgePage.unroute(api);
   }
   await badgePage.close();
-  const cv = await page.request.get(origin + '/CV/resume.pdf');
+  const cvUrl = await page.getByRole('link', { name: 'CV', exact: true }).getAttribute('href');
+  const cv = await page.request.get(new URL(cvUrl, origin).href);
   assert.ok(cv.ok());
   assert.ok((await cv.body()).subarray(0, 5).equals(Buffer.from('%PDF-')));
   const cover = page.locator('a.pub-preview[href="vpggt/"] img');
