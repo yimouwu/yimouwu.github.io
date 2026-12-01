@@ -106,7 +106,7 @@ the surrounding file (2-space indentation in HTML/CSS/JS).
 ## PROJECT_MEMORY
 
 - Branch: `main`.
-- Last-known-good site commit: `85e7d023b4413d91d2e3aa0ef7f92df1a6f0e7e4`.
-- In progress: The CV wording passed local checks. Verify the public homepage serves the updated PDF.
-- Next command on resume: `curl -fsSL "https://yimouwu.com/CV/resume.pdf?v=6aaafdca" | cmp CV/resume.pdf -`.
+- Last-known-good site commit: `fabf8014f4a0d03cba2583188f9226029c93a347`.
+- In progress: None. The revised CV wording and linked two-page PDF are verified on the custom domain.
+- Next command on resume: `git status --short --branch`.
 - Open blockers: Future VPGGT point-cloud demos need exported scenes. The Hugging Face link can be added after weights are published. The MPhil start month and the three approximate award months need confirmation.

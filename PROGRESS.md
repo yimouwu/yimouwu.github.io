@@ -101,3 +101,4 @@
 
 - Acceptance before editing. Build with `latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir="$cv_build" CV/resume.tex` and run `python3 tests/check_publications.py`. Require two pages, the three award months without qualifiers, and project development in the first Skillset line. Render page two and inspect the changed lines. Check that the public homepage links to the reviewed PDF.
 - Local result. The previous PDF failed the updated wording check. The rebuilt CV passed all static checks, and visual inspection of page two confirmed both edits and the two-page layout.
+- Published result. Content commit `fabf8014f4a0d03cba2583188f9226029c93a347` reached origin/main. The public homepage points to the updated CV, and the linked file matched the reviewed PDF byte for byte (SHA-256 `6aaafdcab2079cfef3a80dc29b740e128c63d139bce0513e6d4e572adb6f2f6c`).
