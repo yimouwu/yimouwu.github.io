@@ -96,3 +96,8 @@
 - Deployment acceptance. Verify that the standard public homepage links to the new PDF and that the downloaded file matches the reviewed copy byte for byte.
 - Local result. The new skillset assertion failed on baseline and passed after the revision. The PDF fits two pages. Both pages were inspected and the tools list fits on one line. The previous CV records CasADi in the internship, and CasADi's documentation identifies it as a nonlinear optimization and algorithmic differentiation toolkit. The known internship contribution is retained without naming the tool. The homepage's Peer Advisor Award year follows the updated user estimate.
 - Published result. Content commit `85e7d023b4413d91d2e3aa0ef7f92df1a6f0e7e4` reached origin/main and GitHub Pages run `46608148450` completed successfully. The standard homepage showed the updated Peer Advisor Award year, and its CV link returned the reviewed PDF byte for byte (SHA-256 `7ca0fa71c7ea6c8144fb782243f5c7d5700bd0f12d0def88db523fb5c86ecb48`).
+
+## CV wording for awards and AI agents
+
+- Acceptance before editing. Build with `latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir="$cv_build" CV/resume.tex` and run `python3 tests/check_publications.py`. Require two pages, the three award months without qualifiers, and project development in the first Skillset line. Render page two and inspect the changed lines. Check that the public homepage links to the reviewed PDF.
+- Local result. The previous PDF failed the updated wording check. The rebuilt CV passed all static checks, and visual inspection of page two confirmed both edits and the two-page layout.
