@@ -31,7 +31,8 @@
       --radius: 10px;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       font-family: "Inter", system-ui, sans-serif;
       font-size: 16px; line-height: 1.75;
@@ -61,30 +62,23 @@
     .topbar-links a:hover { color: var(--text); text-decoration: none; }
 
     /* HERO */
-    #hero { padding: 72px 24px 52px; text-align: center; border-bottom: 1px solid var(--border); }
+    #hero { padding: 42px 24px 34px; text-align: center; border-bottom: 1px solid var(--border); }
     .hero-inner { max-width: var(--max-w); margin: 0 auto; }
-    .venue-badge {
-      display: inline-block; font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--accent-dark); background: var(--accent-light);
-      border: 1px solid rgba(77,128,147,0.25); border-radius: 100px;
-      padding: 4px 14px; margin-bottom: 20px;
-    }
     h1.paper-title {
       font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 700;
       line-height: 1.22; letter-spacing: -0.03em; color: var(--text); margin-bottom: 10px;
     }
     h1.paper-title span.accent { color: var(--accent); }
-    .paper-subtitle { font-size: 0.95rem; color: var(--text-dim); margin-bottom: 28px; font-weight: 300; }
+    .paper-subtitle { font-size: 0.95rem; color: var(--text-dim); margin-bottom: 19px; font-weight: 400; }
     .authors { font-size: 0.95rem; color: var(--text-dim); margin-bottom: 8px; line-height: 2; }
     .authors a { color: var(--text); font-weight: 500; }
     .authors a:hover { color: var(--accent); text-decoration: none; }
     .author-me { color: var(--accent-dark); font-weight: 700; }
     sup { font-size: 0.6em; }
-    .affiliations { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 32px; }
+    .affiliations { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 20px; }
 
     /* buttons */
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 36px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 15px; }
     .btn {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 8px 20px; border-radius: 8px; font-size: 0.88rem; font-weight: 500;
@@ -95,17 +89,19 @@
     .btn-secondary { background: var(--bg); color: var(--text); border-color: var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
     .btn-secondary:hover { border-color: var(--text); text-decoration: none; }
 
-    /* teaser */
-    .teaser-wrap { border-radius: var(--radius); overflow: hidden; background: var(--bg-2); border: 1px solid var(--border); max-width: 860px; margin: 0 auto; }
-    .teaser-wrap video, .teaser-wrap img { width: 100%; display: block; }
-    .teaser-caption { font-size: 0.8rem; color: var(--text-muted); padding: 12px 18px; text-align: left; border-top: 1px solid var(--border); line-height: 1.6; }
-    .media-placeholder {
-      display: flex; align-items: center; justify-content: center;
-      min-height: 300px; background:
-        repeating-linear-gradient(45deg, #f1f5f9, #f1f5f9 12px, #e9eef3 12px, #e9eef3 24px);
-      color: var(--text-muted); font-size: 0.85rem; font-family: "JetBrains Mono", monospace;
-      letter-spacing: 0.04em; text-align: center; padding: 24px;
+    .weight-status { font-size: 0.82rem; color: var(--text-dim); }
+
+    /* Demos */
+    .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .demo-card {
+      overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg); box-shadow: 0 6px 18px rgba(15,23,42,0.06);
     }
+    .demo-card video { width: 100%; aspect-ratio: 1440 / 928; background: #fff; }
+    .demo-card figcaption { padding: 13px 16px 15px; border-top: 1px solid var(--border); }
+    .demo-card h3 { font-size: 0.98rem; line-height: 1.4; }
+    .demo-card p { margin-top: 3px; color: var(--text-dim); font-size: 0.82rem; }
+    #demos { padding-top: 32px; padding-bottom: 40px; }
 
     /* SECTIONS */
     .section { padding: 60px 24px; border-bottom: 1px solid var(--border); }
@@ -130,7 +126,7 @@
 
     /* figures */
     .fig { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); margin: 24px 0; background: var(--bg); }
-    .fig img { width: 100%; display: block; }
+    .fig img { width: 100%; height: auto; display: block; }
     .fig-caption { font-size: 0.8rem; color: var(--text-muted); padding: 12px 18px; border-top: 1px solid var(--border); background: var(--bg-2); line-height: 1.6; text-align: left; }
     .fig-caption strong { color: var(--text-dim); }
     .method-text { font-size: 0.98rem; color: var(--text-dim); line-height: 1.8; max-width: 900px; margin-bottom: 16px; }
@@ -140,30 +136,26 @@
     .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
     @media (max-width: 720px) { .cols-2 { grid-template-columns: 1fr; } }
 
-    /* status notice */
-    .status-notice {
-      background: #fffbeb; border: 1px solid rgba(217,163,30,0.3); border-radius: var(--radius);
-      padding: 14px 18px; margin-bottom: 28px; font-size: 0.85rem; color: #92400e; line-height: 1.6;
-    }
-    .status-notice strong { color: #78350f; }
-
     /* results table */
     .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--border); border-radius: var(--radius); }
     table.rtab { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
     table.rtab th, table.rtab td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    table.rtab th:first-child, table.rtab td:first-child { text-align: left; }
+    table.rtab th[scope="row"], table.rtab th[scope="rowgroup"],
+    table.rtab thead tr:first-child th:first-child, table.rtab td:first-child { text-align: left; }
+    table.rtab th[scope="colgroup"] { text-align: center; }
+    table.rtab tbody th { font-weight: 600; }
+    table.rtab .grouprow th { background: var(--bg-2); text-align: left; color: var(--text-dim); }
     table.rtab thead th { background: var(--bg-2); font-weight: 600; color: var(--text); border-bottom: 1.5px solid var(--border); }
-    table.rtab tbody tr:last-child td { border-bottom: none; }
+    table.rtab tbody:last-child tr:last-child > * { border-bottom: none; }
     table.rtab td.best { font-weight: 700; color: var(--accent-dark); }
-    table.rtab .grouprow td { background: var(--bg-2); font-style: italic; color: var(--text-muted); text-align: left; font-size: 0.78rem; }
     .table-caption { font-size: 0.8rem; color: var(--text-muted); margin: 8px 2px 0; line-height: 1.6; }
 
-    /* key-result cards */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 24px 0; }
-    .kpi-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; background: var(--bg); }
-    .kpi-val { font-size: 1.6rem; font-weight: 700; color: var(--accent); font-family: "JetBrains Mono", monospace; }
-    .kpi-val span { font-size: 0.9rem; color: var(--accent-dark); }
-    .kpi-label { font-size: 0.8rem; color: var(--text-dim); margin-top: 4px; line-height: 1.45; }
+    .table-caption { color: var(--text-dim); }
+    .table-wrap:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+    .result-details { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); margin: 14px 0; }
+    .result-details summary { padding: 12px 16px; cursor: pointer; color: var(--accent-dark); font-weight: 600; }
+    .result-details > div { padding: 0 16px 16px; }
+    .figure-link { display: block; }
 
     /* citation */
     .citation-block {
@@ -183,7 +175,14 @@
     #footer a { color: var(--text-muted); } #footer a:hover { color: var(--accent); }
 
     @media (max-width: 640px) {
-      h1.paper-title { font-size: 1.4rem; }
+      h1.paper-title { font-size: 1.65rem; }
+      #hero { padding-top: 32px; padding-bottom: 30px; }
+      #topbar, #hero, .section { padding-left: 16px; padding-right: 16px; }
+      .topbar-inner, .topbar-links { gap: 12px; }
+      .topbar-links { flex-wrap: nowrap; min-width: 0; overflow-x: auto; white-space: nowrap; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .section { padding-top: 40px; padding-bottom: 40px; }
+      .fig-caption { padding-inline: 12px; }
       .btn-row { gap: 8px; } .btn { padding: 7px 14px; font-size: 0.82rem; }
     }
   </style>
@@ -193,12 +192,11 @@
   <header id="topbar">
     <div class="topbar-inner">
       <span class="topbar-title">VPGGT</span>
-      <nav class="topbar-links">
+      <nav class="topbar-links" aria-label="Project sections">
+        <a href="#demos">Demos</a>
         <a href="#abstract">Abstract</a>
-        <a href="#dilution">Prior Dilution</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
-        <a href="#citation">Citation</a>
         <a href="/">&#8592; Home</a>
       </nav>
     </div>
@@ -206,7 +204,6 @@
 
   <section id="hero">
     <div class="hero-inner">
-      <div class="venue-badge">arXiv 2026 &nbsp;&#183;&nbsp; Preprint</div>
       <h1 class="paper-title">
         <span class="accent">VPGGT</span>: Deep Prior Learning<br>for Embodied Perception
       </h1>
@@ -214,8 +211,8 @@
 
       <p class="authors">
         <a href="https://yimouwu.github.io" class="author-me">Yimou Wu</a><sup>1</sup>,
-        <a href="#">Jiaxin Guo</a><sup>1</sup>,
-        <a href="#">Yun-hui Liu</a><sup>1,*</sup>,
+        Jiaxin Guo<sup>1</sup>,
+        Yun-hui Liu<sup>1,*</sup>,
         <a href="https://www.surgery.cuhk.edu.hk/profile.asp?alias=lizheng" target="_blank">Zheng Li</a><sup>1,*</sup>
       </p>
       <p class="affiliations">
@@ -224,22 +221,35 @@
       </p>
 
       <div class="btn-row">
-        <a href="https://arxiv.org/abs/2610.05531v1" target="_blank" class="btn btn-primary">&#128196; arXiv</a>
-        <a href="https://github.com/yimouwu/vpggt" target="_blank" class="btn btn-secondary">&#128187; Code</a>
-        <a href="#results" class="btn btn-secondary">&#128202; Results</a>
-        <a href="#citation" class="btn btn-secondary">&#128278; BibTeX</a>
+        <a href="https://arxiv.org/abs/2610.05531v1" class="btn btn-primary">arXiv v1</a>
+        <a href="https://github.com/yimouwu/vpggt" class="btn btn-secondary">Code</a>
+        <a href="#results" class="btn btn-secondary">Results</a>
+        <a href="#citation" class="btn btn-secondary">BibTeX</a>
       </div>
+      <p class="weight-status">Model weights are pending release on Hugging Face.</p>
+    </div>
+  </section>
 
-      <div class="teaser-wrap">
-        <img src="static/images/VPGGT_overview.png" alt="VPGGT overview"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="media-placeholder" style="display:none;">[ teaser figure &mdash; VPGGT_overview.png &mdash; coming soon ]</div>
-        <div class="teaser-caption">
-          <strong>VPGGT</strong> is an embodied-perception foundation model that combines images with
-          <em>optional</em> camera parameters and depth observations to predict camera parameters, depth maps,
-          and pointmaps with a <em>shared metric scale</em>. By leveraging geometric priors supplied by upstream
-          sensing or estimation, the model circumvents the direct processing of raw sensor streams.
-        </div>
+  <section id="demos" class="section section-alt" aria-labelledby="demos-title">
+    <div class="section-inner">
+      <h2 id="demos-title" class="section-heading">Reconstruction demos</h2>
+      <div class="demo-grid">
+        <figure class="demo-card">
+          <video src="static/videos/factory-tartanair-v2.mp4" poster="static/videos/factory-tartanair-v2.jpg"
+                 controls muted playsinline preload="none" aria-labelledby="factory-title"></video>
+          <figcaption>
+            <h3 id="factory-title">Factory · TartanAir-V2</h3>
+            <p>Indoor point cloud, camera views, and distance measurement.</p>
+          </figcaption>
+        </figure>
+        <figure class="demo-card">
+          <video src="static/videos/endoscopy-c3vd.mp4" poster="static/videos/endoscopy-c3vd.jpg"
+                 controls muted playsinline preload="none" aria-labelledby="endoscopy-title"></video>
+          <figcaption>
+            <h3 id="endoscopy-title">Endoscopy · C3VD</h3>
+            <p>Surface reconstruction and measurements on an endoscopy benchmark.</p>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -274,10 +284,16 @@
         shared metric scaling factor for the geometric outputs.
       </p>
       <p class="abstract-text">
-        Experiments across four datasets show that PRC improves translation-direction accuracy and joint pose AUC over
-        a matched training baseline when camera priors are provided for all views, under both exact and corrupted poses.
-        These results support explicit prior access during refinement as a useful addition to feature-level conditioning.
+        With RGB and camera priors on every view, PRC improves joint pose AUC over matched fine-tuning
+        on all four datasets for both exact and corrupted poses. At partial coverage, accuracy depends
+        on the dataset, the metric, and which views have priors.
       </p>
+
+      <figure class="fig">
+        <img src="static/images/overview.png" alt="VPGGT connects RGB, camera and depth inputs to metric geometric outputs"
+             width="1510" height="610" loading="lazy" />
+        <figcaption class="fig-caption">VPGGT predicts camera parameters, depth, and pointmaps at a shared metric scale from images and optional camera and depth priors.</figcaption>
+      </figure>
 
       <ul class="contrib-list">
         <li>
@@ -323,15 +339,12 @@
         $\kappa_M = \tfrac{M_{\mathrm{out}} - M_0}{M_{\mathrm{prior}} - M_0}$, with dilution $\mathcal{D}_M = 1 - \kappa_M$.
       </p>
 
-      <div class="fig">
-        <img src="static/images/prior_dilution.png" alt="Prior dilution during camera refinement"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="media-placeholder" style="display:none;">[ prior_dilution figure &mdash; coming soon ]</div>
+      <div class="fig" style="max-width:744px;">
+        <a class="figure-link" href="static/images/prior-dilution.png"><img src="static/images/prior-dilution.png" alt="Enlarge prior dilution during camera refinement" width="744" height="355" loading="lazy" /></a>
         <div class="fig-caption">
           <strong>Prior dilution during camera refinement.</strong> A0 is released OmniVGGT; A1 uses the same checkpoint
           with PRC enabled, <em>without additional training</em>. All views receive camera priors; no depth is supplied.
-          A state reset recovers the exact-prior score, but each subsequent refinement update reduces AUC@30&deg; &mdash;
-          direct access to a prior state alone does not ensure the existing refinement operator preserves its accuracy.
+          The reset restores exact-prior AUC@30&deg; to 100%. Later refinement steps reduce that score.
         </div>
       </div>
 
@@ -355,9 +368,7 @@
       </p>
 
       <div class="fig">
-        <img src="static/images/architecture.png" alt="VPGGT architecture"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="media-placeholder" style="display:none;">[ architecture figure &mdash; coming soon ]</div>
+        <img src="static/images/architecture.png" alt="VPGGT architecture" width="1510" height="828" loading="lazy" />
         <div class="fig-caption">
           <strong>Overview of VPGGT.</strong> Images and optional camera or depth priors are encoded and processed by a
           shared alternating-attention backbone. <em>PRC</em> places available camera priors in the camera head's
@@ -384,9 +395,7 @@
           </p>
         </div>
         <div class="fig" style="margin-top:0;">
-          <img src="static/images/prc.png" alt="Prior Residual Connection"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="media-placeholder" style="display:none; min-height:220px;">[ PRC figure &mdash; coming soon ]</div>
+          <img src="static/images/prior-residual-connection.png" alt="Prior Residual Connection" width="497" height="718" loading="lazy" />
           <div class="fig-caption">
             <strong>Prior Residual Connection.</strong> PRC retains feature-level conditioning and supplies aligned camera
             priors as the state from which subsequent residual updates are predicted.
@@ -432,83 +441,308 @@
   <section id="results" class="section section-alt">
     <div class="section-inner">
       <h2 class="section-heading">Results</h2>
-
-      <div class="status-notice">
-        <strong>&#128679; Visualizations in progress.</strong>
-        Qualitative reconstructions and trajectory videos will be added below.
-        The quantitative tables reflect results reported in the paper; additional entries will be filled in as they are finalized.
-      </div>
-
       <p class="method-text">
-        Under <em>matched training</em> from the same released OmniVGGT checkpoint, PRC improves camera-prior utilization,
-        particularly at full coverage. With exact camera priors and no depth input, PRC raises RTA@5&deg; by
-        <strong>+15.00</strong> points on TUM RGB-D and <strong>+33.58</strong> points on C3VD, with AUC@30&deg; gains of
-        <strong>+9.42</strong> and <strong>+19.06</strong> points respectively.
+        The system comparisons and learned-scale results are reported in arXiv v1.
+        The coverage sweeps, keep-provided baseline, and MapAnything comparison are additional analyses from the project revision.
       </p>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-val">+15.0<span> pp</span></div>
-          <div class="kpi-label">RTA@5&deg; on TUM RGB-D (exact priors, full camera coverage)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">+33.6<span> pp</span></div>
-          <div class="kpi-label">RTA@5&deg; on C3VD (exact priors, full camera coverage)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">+9.4<span> pp</span></div>
-          <div class="kpi-label">AUC@30&deg; on TUM RGB-D (exact priors)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">+19.1<span> pp</span></div>
-          <div class="kpi-label">AUC@30&deg; on C3VD (exact priors)</div>
-        </div>
-      </div>
-
-      <h3 class="sub-heading">Pose &amp; depth on TUM RGB-D and C3VD</h3>
-      <div class="table-wrap">
-        <table class="rtab">
+      <h3 class="sub-heading">How well does PRC use camera priors?</h3>
+      <p class="method-text">
+        C1 and C2 fine-tune the same released OmniVGGT checkpoint under matched settings, with PRC enabled in C2.
+        With exact camera priors on every view and RGB as the only other input, PRC increases RTA@5° by
+        <strong>15.00 percentage points</strong> on TUM RGB-D and <strong>33.58 points</strong> on C3VD.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Matched training with camera priors on every view">
+        <table class="rtab" id="full-camera-ablation" aria-label="Matched training with camera priors on every view">
           <thead>
-            <tr>
-              <th rowspan="2">Method</th>
-              <th colspan="3">TUM RGB-D</th>
-              <th colspan="3">C3VD</th>
-            </tr>
-            <tr>
-              <th>RRA@5&uarr;</th><th>RTA@5&uarr;</th><th>AUC@30&uarr;</th>
-              <th>RRA@5&uarr;</th><th>RTA@5&uarr;</th><th>AUC@30&uarr;</th>
-            </tr>
+            <tr><th scope="col">Pose quality</th><th scope="col">Supplied prior</th><th scope="col">C1 · no PRC</th><th scope="col">C2 · with PRC</th></tr>
           </thead>
           <tbody>
-            <tr class="grouprow"><td colspan="7">RGB only</td></tr>
-            <tr><td>OmniVGGT</td><td class="best">99.67</td><td>38.00</td><td>61.94</td><td>87.51</td><td>14.67</td><td>40.88</td></tr>
-            <tr><td>VPGGT</td><td>96.22</td><td class="best">50.44</td><td class="best">69.38</td><td class="best">100.00</td><td class="best">27.41</td><td class="best">62.58</td></tr>
-            <tr class="grouprow"><td colspan="7">w/ exact camera prior ($C_e$)</td></tr>
-            <tr><td>OmniVGGT</td><td class="best">100.00</td><td>70.78</td><td>78.95</td><td>98.62</td><td>45.23</td><td>71.44</td></tr>
-            <tr><td>VPGGT</td><td>96.89</td><td class="best">72.56</td><td class="best">80.39</td><td class="best">100.00</td><td class="best">77.48</td><td class="best">88.14</td></tr>
-            <tr class="grouprow"><td colspan="7">w/ noisy camera prior ($C_n$)</td></tr>
-            <tr><td>OmniVGGT</td><td class="best">100.00</td><td>58.89</td><td>72.21</td><td>98.67</td><td>36.35</td><td>61.05</td></tr>
-            <tr><td>VPGGT</td><td>97.11</td><td class="best">67.44</td><td class="best">76.50</td><td class="best">100.00</td><td class="best">56.05</td><td class="best">72.95</td></tr>
+            <tr class="grouprow"><th scope="rowgroup" colspan="4">TUM RGB-D</th></tr>
+            <tr><th scope="row">Exact</th><td>100.00 / 100.00</td><td>58.78 / 71.04</td><td>73.78 / 80.46</td></tr>
+            <tr><th scope="row">Noisy</th><td>66.00 / 81.07</td><td>58.89 / 70.89</td><td>67.00 / 76.37</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="4">C3VD</th></tr>
+            <tr><th scope="row">Exact</th><td>100.00 / 100.00</td><td>43.16 / 69.42</td><td>76.74 / 88.48</td></tr>
+            <tr><th scope="row">Noisy</th><td>57.73 / 71.73</td><td>42.62 / 67.73</td><td>55.46 / 72.81</td></tr>
           </tbody>
         </table>
       </div>
       <p class="table-caption">
-        $R$, $T$, $A$ denote RRA@5&deg;, RTA@5&deg;, and AUC@30&deg; (percent). <span class="best" style="font-weight:700;">Bold</span>
-        marks the unique best network within each input setting; ties at displayed precision are unmarked. Only poses are
-        corrupted; intrinsics and supplied depth remain ground truth.
+        Cells report RTA@5° / joint AUC@30° in percent. The supplied-prior column scores the input poses directly.
       </p>
+      <details class="result-details">
+        <summary>Camera and depth coverage</summary>
+        <div>
 
-      <h3 class="sub-heading">Qualitative reconstructions</h3>
-      <div class="fig">
-        <div class="media-placeholder">[ qualitative reconstruction / trajectory videos &mdash; coming soon ]</div>
+      <p class="method-text">
+        Exact and corrupted camera sweeps share the RGB-only reference at 0%. The depth sweep uses RGB with no camera input,
+        and scores views with and without depth priors. A0 is released OmniVGGT.
+      </p>
+      <figure class="fig">
+        <a class="figure-link" href="static/images/camera-coverage.png">
+          <img src="static/images/camera-coverage.png" alt="Enlarge camera-prior coverage plots across four datasets"
+               width="1510" height="1116" loading="lazy" />
+        </a>
+        <figcaption class="fig-caption">Camera-prior coverage. RTA@5° and joint AUC@30° for exact and corrupted poses. Each panel has its own vertical scale.</figcaption>
+      </figure>
+      <figure class="fig">
+        <a class="figure-link" href="static/images/depth-coverage.png">
+          <img src="static/images/depth-coverage.png" alt="Enlarge depth-prior coverage plots across four datasets"
+               width="1510" height="593" loading="lazy" />
+        </a>
+        <figcaption class="fig-caption">Depth-prior coverage. Per-frame median-aligned AbsRel and δ₁ across four datasets.</figcaption>
+      </figure>
+        </div>
+      </details>
+      <details class="result-details">
+        <summary>Released weights and matched fine-tuning</summary>
+        <div>
+
+      <p class="method-text">
+        A0 is released OmniVGGT and A1 uses the same weights with PRC enabled. C1 and C2 are matched two-epoch fine-tuning
+        runs. Every supplied modality covers every view. Scores are joint AUC@30° in percent.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Released-weight intervention and matched fine-tuning">
+        <table class="rtab" id="prc-intervention" aria-label="Released-weight intervention and matched fine-tuning">
+          <thead>
+            <tr><th scope="col">Input</th><th scope="col">A0</th><th scope="col">A1</th><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C2 − C1 (pp)</th></tr>
+          </thead>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="6">TartanAir-V2</th></tr>
+            <tr><th scope="row">RGB only</th><td>77.68</td><td>77.68</td><td>75.01</td><td>74.63</td><td>-0.38</td></tr>
+            <tr><th scope="row">Exact cameras</th><td>93.88</td><td>96.09</td><td>84.67</td><td>85.85</td><td>+1.18</td></tr>
+            <tr><th scope="row">Noisy cameras</th><td>88.94</td><td>89.37</td><td>84.65</td><td>85.50</td><td>+0.85</td></tr>
+            <tr><th scope="row">Exact cameras + depth</th><td>93.65</td><td>95.70</td><td>84.76</td><td>85.80</td><td>+1.04</td></tr>
+            <tr><th scope="row">Noisy cameras + depth</th><td>88.76</td><td>89.40</td><td>84.72</td><td>85.51</td><td>+0.79</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="6">Virtual KITTI 2</th></tr>
+            <tr><th scope="row">RGB only</th><td>98.86</td><td>98.86</td><td>99.21</td><td>99.15</td><td>-0.06</td></tr>
+            <tr><th scope="row">Exact cameras</th><td>99.74</td><td>99.84</td><td>99.66</td><td>99.87</td><td>+0.21</td></tr>
+            <tr><th scope="row">Noisy cameras</th><td>99.64</td><td>99.73</td><td>99.66</td><td>99.85</td><td>+0.19</td></tr>
+            <tr><th scope="row">Exact cameras + depth</th><td>99.50</td><td>99.75</td><td>99.54</td><td>99.79</td><td>+0.25</td></tr>
+            <tr><th scope="row">Noisy cameras + depth</th><td>99.18</td><td>99.55</td><td>99.52</td><td>99.77</td><td>+0.25</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="6">TUM RGB-D</th></tr>
+            <tr><th scope="row">RGB only</th><td>61.94</td><td>61.94</td><td>69.17</td><td>69.33</td><td>+0.16</td></tr>
+            <tr><th scope="row">Exact cameras</th><td>78.95</td><td>81.03</td><td>71.04</td><td>80.46</td><td>+9.42</td></tr>
+            <tr><th scope="row">Noisy cameras</th><td>72.21</td><td>73.50</td><td>70.89</td><td>76.37</td><td>+5.48</td></tr>
+            <tr><th scope="row">Exact cameras + depth</th><td>76.66</td><td>77.81</td><td>71.86</td><td>79.08</td><td>+7.22</td></tr>
+            <tr><th scope="row">Noisy cameras + depth</th><td>71.30</td><td>71.32</td><td>71.16</td><td>75.31</td><td>+4.15</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="6">C3VD</th></tr>
+            <tr><th scope="row">RGB only</th><td>40.88</td><td>40.88</td><td>61.55</td><td>61.49</td><td>-0.06</td></tr>
+            <tr><th scope="row">Exact cameras</th><td>71.44</td><td>69.54</td><td>69.42</td><td>88.48</td><td>+19.06</td></tr>
+            <tr><th scope="row">Noisy cameras</th><td>61.05</td><td>59.49</td><td>67.73</td><td>72.81</td><td>+5.08</td></tr>
+            <tr><th scope="row">Exact cameras + depth</th><td>64.70</td><td>56.00</td><td>76.36</td><td>91.04</td><td>+14.68</td></tr>
+            <tr><th scope="row">Noisy cameras + depth</th><td>57.23</td><td>50.67</td><td>74.80</td><td>74.53</td><td>-0.27</td></tr>
+          </tbody>
+        </table>
       </div>
+        </div>
+      </details>
+      <details class="result-details">
+        <summary>Partial coverage and the keep-provided baseline</summary>
+        <div>
 
-      <p class="method-text" style="margin-top:16px;">
-        <strong>Scope.</strong> Gains on TUM/C3VD do not establish uniform cross-domain improvements; on TartanAir-V2
-        subsets OmniVGGT remains stronger in most settings. Prior availability alone does not guarantee prior preservation,
-        particularly at partial coverage. See the paper for complete matched-training tables, stricter thresholds, directed
-        metrics, metric-scale evaluation, and limitations.
+      <p class="method-text">
+        Keeping the input poses preserves exact poses on supplied–supplied pairs. Refinement can improve their
+        relation to views without a prior. For example, with 30% exact cameras on TartanAir-V2, joint AUC@30°
+        for mixed pairs rises from 28.64% to 67.34% with C2.
       </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Keeping supplied poses compared with PRC">
+        <table class="rtab" id="prior-retention" aria-label="Keeping supplied poses compared with PRC">
+          <thead>
+            <tr><th scope="col">Pose quality and coverage</th><th scope="col">AA</th><th scope="col">AU</th><th scope="col">UU</th><th scope="col">All</th></tr>
+          </thead>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="5">TartanAir-V2</th></tr>
+            <tr><th scope="row">Exact 30%</th><td>100.00/83.04</td><td>28.64/67.34</td><td>71.80/72.76</td><td>53.54/70.92</td></tr>
+            <tr><th scope="row">Exact 70%</th><td>100.00/85.86</td><td>51.98/66.62</td><td>65.07/67.32</td><td>75.26/75.65</td></tr>
+            <tr><th scope="row">Noisy 30%</th><td>90.67/82.76</td><td>26.38/67.32</td><td>71.80/72.76</td><td>51.86/70.89</td></tr>
+            <tr><th scope="row">Noisy 70%</th><td>91.00/85.64</td><td>48.71/66.57</td><td>65.07/67.29</td><td>69.54/75.52</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="5">Virtual KITTI 2</th></tr>
+            <tr><th scope="row">Exact 30%</th><td>100.00/99.62</td><td>26.10/99.55</td><td>98.82/99.07</td><td>64.96/99.33</td></tr>
+            <tr><th scope="row">Exact 70%</th><td>100.00/99.93</td><td>42.85/98.63</td><td>96.03/95.83</td><td>73.06/99.05</td></tr>
+            <tr><th scope="row">Noisy 30%</th><td>99.92/99.60</td><td>12.17/99.55</td><td>98.82/99.07</td><td>58.46/99.33</td></tr>
+            <tr><th scope="row">Noisy 70%</th><td>99.98/99.91</td><td>28.68/98.65</td><td>96.03/95.83</td><td>66.44/99.05</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="5">TUM RGB-D</th></tr>
+            <tr><th scope="row">Exact 30%</th><td>100.00/82.78</td><td>13.38/71.33</td><td>65.20/65.33</td><td>43.34/69.29</td></tr>
+            <tr><th scope="row">Exact 70%</th><td>100.00/81.03</td><td>32.40/68.98</td><td>51.28/52.39</td><td>65.20/73.50</td></tr>
+            <tr><th scope="row">Noisy 30%</th><td>80.56/75.78</td><td>7.87/70.96</td><td>65.20/65.29</td><td>39.47/68.64</td></tr>
+            <tr><th scope="row">Noisy 70%</th><td>82.75/76.81</td><td>32.50/67.67</td><td>51.28/51.94</td><td>57.20/70.89</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="5">C3VD</th></tr>
+            <tr><th scope="row">Exact 30%</th><td>100.00/90.57</td><td>4.86/58.90</td><td>58.73/58.65</td><td>36.34/60.89</td></tr>
+            <tr><th scope="row">Exact 70%</th><td>100.00/89.65</td><td>10.90/54.68</td><td>55.16/54.86</td><td>55.43/71.01</td></tr>
+            <tr><th scope="row">Noisy 30%</th><td>59.43/61.70</td><td>3.54/58.09</td><td>58.73/58.67</td><td>33.02/58.60</td></tr>
+            <tr><th scope="row">Noisy 70%</th><td>67.76/69.80</td><td>7.18/54.14</td><td>55.16/54.99</td><td>38.65/61.50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">
+        Cells report keep-provided / C2 joint AUC@30° in percent. AA, AU, and UU are pairs with two, one, and zero supplied
+        camera poses. The fixed window counts per dataset are 660, 70, 20, and 45 in table order. Every setting uses RGB with no depth.
+      </p>
+        </div>
+      </details>
+
+      <h3 class="sub-heading">Pose and depth across datasets</h3>
+      <p class="method-text">
+        Full VPGGT improves translation accuracy and joint pose AUC over released OmniVGGT on both TUM RGB-D
+        and C3VD in all three settings. On the fixed Sewerage and Ocean subsets of TartanAir-V2, OmniVGGT
+        has higher joint AUC in 11 of 12 comparisons and lower aligned trajectory error in all 12.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Pose and depth on TUM RGB-D and C3VD">
+        <table class="rtab" id="pose-tum-c3vd" aria-label="Pose and depth on TUM RGB-D and C3VD">
+          <thead>
+            <tr><th rowspan="2" scope="col">Model</th><th colspan="6" scope="colgroup">TUM RGB-D</th><th colspan="6" scope="colgroup">C3VD</th></tr>
+            <tr><th scope="col">RRA@5° ↑</th><th scope="col">RTA@5° ↑</th><th scope="col">AUC@30° ↑</th><th scope="col">AbsRel ↓</th><th scope="col">δ₁ ↑</th><th scope="col">ATE (m) ↓</th><th scope="col">RRA@5° ↑</th><th scope="col">RTA@5° ↑</th><th scope="col">AUC@30° ↑</th><th scope="col">AbsRel ↓</th><th scope="col">δ₁ ↑</th><th scope="col">ATE (mm) ↓</th></tr>
+          </thead>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="13">RGB only</th></tr>
+            <tr><th scope="row">OmniVGGT</th><td class="best">99.67</td><td>38.00</td><td>61.94</td><td>0.0782</td><td>92.57</td><td>0.00554</td><td>87.51</td><td>14.67</td><td>40.88</td><td>0.5114</td><td>29.89</td><td>0.1962</td></tr>
+            <tr><th scope="row">VPGGT</th><td>96.22</td><td class="best">50.44</td><td class="best">69.38</td><td class="best">0.0607</td><td class="best">94.21</td><td class="best">0.00444</td><td class="best">100.00</td><td class="best">27.41</td><td class="best">62.58</td><td class="best">0.0563</td><td class="best">97.86</td><td class="best">0.0759</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="13">Exact cameras</th></tr>
+            <tr><th scope="row">OmniVGGT</th><td class="best">100.00</td><td>70.78</td><td>78.95</td><td>0.0779</td><td>92.18</td><td>0.00243</td><td>98.62</td><td>45.23</td><td>71.44</td><td>0.4848</td><td>30.96</td><td>0.0769</td></tr>
+            <tr><th scope="row">VPGGT</th><td>96.89</td><td class="best">72.56</td><td class="best">80.39</td><td class="best">0.0604</td><td class="best">94.29</td><td class="best">0.00223</td><td class="best">100.00</td><td class="best">77.48</td><td class="best">88.14</td><td class="best">0.0563</td><td class="best">97.87</td><td class="best">0.0210</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="13">Noisy cameras</th></tr>
+            <tr><th scope="row">OmniVGGT</th><td class="best">100.00</td><td>58.89</td><td>72.21</td><td>0.0778</td><td>92.23</td><td>0.00263</td><td>98.67</td><td>36.35</td><td>61.05</td><td>0.4850</td><td>30.95</td><td>0.0873</td></tr>
+            <tr><th scope="row">VPGGT</th><td>97.11</td><td class="best">67.44</td><td class="best">76.50</td><td class="best">0.0604</td><td class="best">94.29</td><td class="best">0.00254</td><td class="best">100.00</td><td class="best">56.05</td><td class="best">72.95</td><td class="best">0.0563</td><td class="best">97.87</td><td class="best">0.0392</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">
+        TUM RGB-D uses 20 ten-view windows from two sequences and C3VD uses 45 from five.
+        RRA, RTA, AUC, and δ₁ (threshold 1.25) are percentages. Depth AbsRel uses per-frame median alignment.
+        ATE uses Sim(3) alignment. Exact input poses score 100/100 on RTA/AUC. Noisy inputs score 66.00/81.07 on TUM
+        RGB-D and 57.73/71.73 on C3VD. Bold marks a unique best score in its input group.
+      </p>
+      <details class="result-details">
+        <summary>Full Sewerage and Ocean results</summary>
+        <div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Pose and depth on TartanAir-V2">
+        <table class="rtab" id="pose-tartanair" aria-label="Pose and depth on TartanAir-V2">
+          <thead>
+            <tr><th rowspan="2" scope="col">Model</th><th colspan="6" scope="colgroup">Sewerage</th><th colspan="6" scope="colgroup">Ocean</th></tr>
+            <tr><th scope="col">RRA@5° ↑</th><th scope="col">RTA@5° ↑</th><th scope="col">AUC@30° ↑</th><th scope="col">AbsRel ↓</th><th scope="col">δ₁ ↑</th><th scope="col">ATE (m) ↓</th><th scope="col">RRA@5° ↑</th><th scope="col">RTA@5° ↑</th><th scope="col">AUC@30° ↑</th><th scope="col">AbsRel ↓</th><th scope="col">δ₁ ↑</th><th scope="col">ATE (m) ↓</th></tr>
+          </thead>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="13">RGB only</th></tr>
+            <tr><th scope="row">VGGT</th><td class="best">94.67</td><td>67.44</td><td>84.51</td><td class="best">0.0867</td><td class="best">89.71</td><td>0.0892</td><td class="best">91.22</td><td>42.78</td><td>75.51</td><td>0.0868</td><td>92.95</td><td>0.1786</td></tr>
+            <tr><th scope="row">OmniVGGT</th><td>88.56</td><td class="best">69.11</td><td class="best">84.63</td><td>0.0940</td><td>87.92</td><td class="best">0.0804</td><td>90.67</td><td class="best">45.00</td><td class="best">78.14</td><td class="best">0.0777</td><td>94.89</td><td class="best">0.1591</td></tr>
+            <tr><th scope="row">VPGGT</th><td>83.33</td><td>53.56</td><td>78.84</td><td>0.1009</td><td>86.96</td><td>0.1148</td><td>90.33</td><td>42.78</td><td>75.68</td><td>0.0804</td><td class="best">95.30</td><td>0.2079</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="13">Exact cameras</th></tr>
+            <tr><th scope="row">OmniVGGT</th><td class="best">100.00</td><td class="best">96.67</td><td class="best">95.23</td><td class="best">0.0913</td><td class="best">88.15</td><td class="best">0.0408</td><td>100.00</td><td class="best">93.11</td><td class="best">93.74</td><td class="best">0.0776</td><td>94.88</td><td class="best">0.0557</td></tr>
+            <tr><th scope="row">VPGGT</th><td>97.22</td><td>90.78</td><td>91.90</td><td>0.0977</td><td>87.25</td><td>0.0653</td><td>100.00</td><td>71.00</td><td>86.11</td><td>0.0791</td><td class="best">95.57</td><td>0.1113</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="13">Noisy cameras</th></tr>
+            <tr><th scope="row">OmniVGGT</th><td class="best">100.00</td><td>85.00</td><td>90.24</td><td class="best">0.0913</td><td class="best">88.14</td><td class="best">0.0472</td><td class="best">100.00</td><td class="best">77.11</td><td class="best">89.37</td><td class="best">0.0776</td><td>94.88</td><td class="best">0.0636</td></tr>
+            <tr><th scope="row">VPGGT</th><td>97.22</td><td class="best">87.33</td><td class="best">90.60</td><td>0.0978</td><td>87.25</td><td>0.0690</td><td>99.89</td><td>70.56</td><td>85.81</td><td>0.0791</td><td class="best">95.57</td><td>0.1127</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="13">Depth</th></tr>
+            <tr><th scope="row">OmniVGGT</th><td>86.00</td><td class="best">56.67</td><td class="best">78.42</td><td>0.0218</td><td>99.30</td><td class="best">0.1147</td><td class="best">92.56</td><td class="best">42.11</td><td class="best">77.48</td><td>0.0396</td><td>97.26</td><td class="best">0.1587</td></tr>
+            <tr><th scope="row">VPGGT</th><td class="best">88.33</td><td>42.00</td><td>75.79</td><td class="best">0.0105</td><td class="best">99.64</td><td>0.1519</td><td>92.11</td><td>36.56</td><td>74.91</td><td class="best">0.0258</td><td class="best">98.40</td><td>0.1870</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="13">Exact cameras + depth</th></tr>
+            <tr><th scope="row">OmniVGGT</th><td class="best">97.78</td><td class="best">94.22</td><td class="best">95.01</td><td>0.0210</td><td>99.30</td><td class="best">0.0423</td><td class="best">100.00</td><td class="best">93.78</td><td class="best">94.36</td><td>0.0394</td><td>97.29</td><td class="best">0.0519</td></tr>
+            <tr><th scope="row">VPGGT</th><td>96.89</td><td>84.56</td><td>88.87</td><td class="best">0.0098</td><td class="best">99.64</td><td>0.0754</td><td>99.44</td><td>81.89</td><td>88.31</td><td class="best">0.0258</td><td class="best">98.41</td><td>0.0954</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grouprow"><th scope="rowgroup" colspan="13">Noisy cameras + depth</th></tr>
+            <tr><th scope="row">OmniVGGT</th><td class="best">97.56</td><td class="best">84.22</td><td class="best">89.91</td><td>0.0210</td><td>99.30</td><td class="best">0.0526</td><td class="best">100.00</td><td>79.67</td><td class="best">89.98</td><td>0.0394</td><td>97.29</td><td class="best">0.0598</td></tr>
+            <tr><th scope="row">VPGGT</th><td>97.11</td><td>83.11</td><td>88.24</td><td class="best">0.0098</td><td class="best">99.64</td><td>0.0760</td><td>99.67</td><td class="best">81.33</td><td>88.13</td><td class="best">0.0258</td><td class="best">98.41</td><td>0.0961</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">
+        Each subset uses 20 ten-view windows from four sequences. Noisy input poses score 86.78/90.90
+        on Sewerage and 82.78/91.66 on Ocean (RTA/AUC) with or without depth. Exact input poses score 100/100.
+        Depth supplied on every view tests preservation of observed depth.
+      </p>
+        </div>
+      </details>
+
+      <h3 class="sub-heading">Metric scale and the MapAnything comparison</h3>
+      <p class="method-text">
+        With exact cameras and reference depth on every view of 20 Sewerage windows, MapAnything had lower native
+        metric errors. Holding Full VPGGT’s geometry fixed and fitting one scale to the supplied camera baselines
+        lowered metric AbsRel from <strong>0.1258</strong> to <strong>0.0773</strong> and SE(3) ATE from
+        <strong>0.2726 m</strong> to <strong>0.0767 m</strong>.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Native and camera-fitted scale on Sewerage">
+        <table class="rtab" id="scale-comparison" aria-label="Native and camera-fitted scale on Sewerage">
+          <thead>
+            <tr><th scope="col">Model and output scale</th><th scope="col">Aligned AbsRel ↓</th><th scope="col">Metric AbsRel ↓</th><th scope="col">Point-radius error (%) ↓</th><th scope="col">SE(3) ATE (m) ↓</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">MapAnything, native</th><td>0.0082</td><td>0.0111</td><td>0.45</td><td>0.0140</td></tr>
+            <tr><th scope="row">Full VPGGT, learned</th><td>0.0098</td><td>0.1258</td><td>12.05</td><td>0.2726</td></tr>
+            <tr><th scope="row">Full VPGGT, fitted</th><td>0.0098</td><td>0.0773</td><td>3.96</td><td>0.0767</td></tr>
+            <tr><th scope="row">C2 (PRC only), fitted</th><td>0.0104</td><td>0.0826</td><td>4.11</td><td>0.0722</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">
+        “Fitted” uses the supplied camera baselines. The two Full VPGGT rows share the same geometry.
+        C2 is a separate checkpoint. MapAnything and Full VPGGT with their native outputs obtain RTA@5° / AUC@30°
+        of 100.00% / 99.65% and 84.56% / 88.87%, respectively, on these windows.
+      </p>
+      <details class="result-details">
+        <summary>Full VPGGT with learned metric scale</summary>
+        <div>
+
+      <p class="method-text">
+        Each cell reports metric AbsRel / point-radius error (%) / SE(3)-aligned ATE.
+        ATE is in millimeters for C3VD and meters elsewhere. These rows use the model’s learned scale.
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Learned metric scale on TUM RGB-D and C3VD">
+        <table class="rtab" id="metric-tum-c3vd" aria-label="Learned metric scale on TUM RGB-D and C3VD">
+          <thead>
+            <tr><th scope="col">Input</th><th scope="col">TUM RGB-D</th><th scope="col">C3VD</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">RGB only</th><td>0.1003/5.07/0.02226</td><td>0.0974/7.67/0.204</td></tr>
+            <tr><th scope="row">Exact cameras</th><td>0.0977/4.88/0.02058</td><td>0.0900/6.80/0.173</td></tr>
+            <tr><th scope="row">Noisy cameras</th><td>0.0976/4.78/0.01811</td><td>0.0899/6.72/0.176</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Learned metric scale on Sewerage and Ocean">
+        <table class="rtab" id="metric-tartanair" aria-label="Learned metric scale on Sewerage and Ocean">
+          <thead>
+            <tr><th scope="col">Input</th><th scope="col">Sewerage</th><th scope="col">Ocean</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">RGB only</th><td>0.1689/19.92/0.3626</td><td>0.1605/9.08/0.3522</td></tr>
+            <tr><th scope="row">Exact cameras</th><td>0.1705/18.08/0.3482</td><td>0.1265/5.56/0.2349</td></tr>
+            <tr><th scope="row">Noisy cameras</th><td>0.1706/18.13/0.3498</td><td>0.1264/5.57/0.2346</td></tr>
+            <tr><th scope="row">Depth</th><td>0.1299/14.20/0.3329</td><td>0.0891/5.39/0.3589</td></tr>
+            <tr><th scope="row">Exact cameras + depth</th><td>0.1258/12.05/0.2726</td><td>0.0623/3.85/0.2312</td></tr>
+            <tr><th scope="row">Noisy cameras + depth</th><td>0.1258/12.07/0.2734</td><td>0.0623/3.86/0.2305</td></tr>
+          </tbody>
+        </table>
+      </div>
+        </div>
+      </details>
     </div>
   </section>
 

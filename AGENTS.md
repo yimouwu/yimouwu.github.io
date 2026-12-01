@@ -1,0 +1,111 @@
+# Repository Overview
+
+## Project Description
+
+This repository is the **personal academic website of Yimou (Kevin) Wu** (M.Phil. @ CUHK),
+published via **GitHub Pages** at the custom domain in `CNAME` (`yimouwu.com`).
+
+- **What it does:** Serves a static, single-page academic homepage listing a bio,
+  publications, blog posts, teaching, and awards, plus standalone project pages
+  (e.g. `vpggt/`) and blog entries.
+- **Main purpose:** Present research (embodied AI / robot learning) in a clean,
+  fast, dependency-free static site.
+- **Key technologies:**
+  - Plain **HTML5 + CSS3 + vanilla JavaScript** (no framework, no build step).
+  - **Google Fonts** (DM Sans, DM Mono, Inter) loaded via CDN.
+  - **Python 3** scripts used only as one-off generators to author large HTML/CSS
+    files (`write_css.py`, `write_page.py`, `append_modal.py`); they are not part
+    of any runtime or CI pipeline.
+  - Hosting: **GitHub Pages** (served directly from the repository root).
+
+## Architecture Overview
+
+- **Static site, no backend.** Everything is pre-rendered HTML served as-is.
+- **Entry point:** `index.html` (homepage). It links to:
+  - Shared stylesheet `assets/css/style.css`
+  - Shared script `assets/js/main.js` (animated particle-constellation canvas
+    background, dark-mode toggle, video modal helpers)
+  - Media under `assets/images/` (profile photos, publication teasers, blog covers,
+    demo videos).
+- **Sub-pages are self-contained:** project pages (`vpggt/index.html`) and blog
+  posts (`blog/<slug>/index.html`) often inline their own `<style>` and scripts
+  rather than reusing the global assets.
+- **Data flow:** None at runtime — the browser loads static files and fonts from
+  the Google CDN. Theme preference is the only client-side state (toggled in
+  `main.js`).
+
+## Directory Structure
+
+```
+.
+├── index.html                 # Homepage / main entry point
+├── CNAME                       # GitHub Pages custom domain (yimouwu.com)
+├── LICENSE
+├── .gitignore
+├── assets/
+│   ├── css/
+│   │   ├── style.css           # Global stylesheet (CSS tokens in :root)
+│   │   └── write_css.py        # One-off Python generator for style.css
+│   ├── js/
+│   │   ├── main.js             # Canvas bg, theme toggle, video modal
+│   │   └── append_modal.py     # One-off Python helper
+│   └── images/                 # Profile, publication teasers, blog covers, videos
+│       └── publication/        # Per-paper media (teasers + demo .mp4)
+├── blog/
+│   └── robot-intelligence-embodiment/index.html
+└── vpggt/
+    ├── index.html              # Standalone VPGGT project page
+    ├── write_page.py           # One-off generators for the page
+    └── write_page_v2.py
+```
+
+> Note: untracked stray directories `Users/` and `opt/` may appear in the working
+> tree; they are **not** part of the site and should not be committed.
+
+## Development Workflow
+
+### Build / Run
+There is **no build step**. To preview locally, serve the repo root with any static
+server:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+### Deploy
+Push to the default branch (`main`); GitHub Pages serves the root automatically.
+The `CNAME` file pins the custom domain.
+
+### Editing conventions
+- Prefer **editing `index.html`, `style.css`, and `main.js` directly**. The
+  `*.py` "writer" scripts were used to emit these files once; if you re-run them,
+  they overwrite the targets, so keep them in sync or avoid running them after
+  manual edits.
+- Keep the page framework-free and dependency-light; do not introduce a bundler
+  unless there is a clear need.
+- Use the existing CSS custom properties (`:root` tokens like `--max-w`, `--brown`)
+  for consistent styling.
+
+### Testing
+Run `python3 tests/check_publications.py` for the VPGGT and OmniPiano publication
+checks (requires `ffprobe`). To check video seeking with Playwright and Chrome,
+run `SITE_ORIGIN=https://yimouwu.com node tests/check_publications_browser.cjs`
+or point `SITE_ORIGIN` at a local server that supports HTTP byte ranges.
+Verify other changes by:
+1. Opening the page in a browser (local server above).
+2. Checking the browser console for errors.
+3. Confirming all links, images, and `<video>` sources resolve (relative paths).
+4. Testing both light and dark themes and a mobile viewport width.
+
+### Lint / Format
+No configured linter or formatter. Keep indentation and formatting consistent with
+the surrounding file (2-space indentation in HTML/CSS/JS).
+
+## PROJECT_MEMORY
+
+- Branch: `main`.
+- Last-known-good commit: `369f242`.
+- In progress: VPGGT and OmniPiano updates passed local verification, pending deployment.
+- Next command: `git push origin main` after checkpointing the verified changes.
+- Open blockers: None confirmed.

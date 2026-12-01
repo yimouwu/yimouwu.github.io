@@ -126,8 +126,10 @@
 
         <div class="pub-item pub-featured">
           <div class="pub-media">
-            <img src="assets/images/publication/vpggt/teaser.png" alt="VPGGT"
-                 onerror="this.parentElement.classList.add('no-media')" />
+            <a href="vpggt/#demos" class="pub-preview" aria-label="Watch the VPGGT reconstruction demos">
+              <img src="vpggt/static/videos/factory-tartanair-v2.jpg" alt="" loading="lazy" />
+              <span class="pub-preview-play" aria-hidden="true">▶</span>
+            </a>
           </div>
           <div class="pub-info">
             <p class="pub-title"><a href="vpggt/">VPGGT: Deep Prior Learning for Embodied Perception</a></p>
@@ -139,25 +141,31 @@
               <a href="vpggt/" class="pub-link">Website</a>
               <a href="https://arxiv.org/abs/2610.05531v1" class="pub-link">arXiv</a>
               <a href="https://github.com/yimouwu/vpggt" class="pub-link">Code</a>
+              <a href="vpggt/#demos" class="pub-link">Demos</a>
             </div>
           </div>
         </div>
 
-        <div class="pub-item">
+        <div class="pub-item" id="omnipiano">
           <div class="pub-media">
-            <img src="assets/images/publication/omnipiano/teaser.png" alt="OmniPiano"
-                 onerror="this.parentElement.classList.add('no-media')" />
+            <a href="assets/images/publication/omnipiano/featured-fur-elise.mp4" class="pub-preview"
+               aria-label="Play the OmniPiano Für Elise demo" onclick="openVideoModal(this.href); return false;">
+              <img src="assets/images/publication/omnipiano/featured-fur-elise.jpg" alt="" loading="lazy" />
+              <span class="pub-preview-play" aria-hidden="true">▶</span>
+            </a>
           </div>
           <div class="pub-info">
-            <p class="pub-title"><a href="https://omnipiano.site" target="_blank">OmniPiano: Diverse Dexterous Piano-Playing Challenges for Standard, Robust, Safe, and Multi-Agent RL</a></p>
+            <p class="pub-title"><a href="https://sail-research-lab.github.io/omnipiano/">OmniPiano: Diverse Dexterous Piano-Playing Challenges for Standard, Robust, Safe, and Multi-Agent RL</a></p>
             <p class="pub-authors">
               Fan Xu, Fan Yang, Yifan Xu, Ruiyuan Zhang, <span class="pub-me">Yimou Wu</span>, Nuo Yi, Muning Wen, Guang Chen, Costas Spanos, Shangding Gu<sup>†</sup>
             </p>
             <p class="pub-venue"><strong>arXiv</strong> 2026</p>
             <div class="pub-links">
-              <a href="https://omnipiano.site" class="pub-link">Website</a>
-              <a href="#Coming_Soon" class="pub-link">arXiv</a>
-              <a href="#Coming_Soon" class="pub-link">Code</a>
+              <a href="https://sail-research-lab.github.io/omnipiano/" class="pub-link">Website</a>
+              <a href="https://arxiv.org/abs/2611.00243" class="pub-link">arXiv</a>
+              <a href="https://github.com/SAIL-Research-Lab/omnipiano" class="pub-link">Code</a>
+              <a href="assets/images/publication/omnipiano/featured-fur-elise.mp4" class="pub-link"
+                 onclick="openVideoModal(this.href); return false;">Demo · Für Elise</a>
             </div>
           </div>
         </div>
@@ -292,11 +300,11 @@
   </footer>
 
   <!-- video modal -->
-  <div id="video-modal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;">
+  <div id="video-modal" role="dialog" aria-label="Publication demo" aria-modal="true" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;">
     <div style="position:relative;width:90%;max-width:900px;">
-      <button onclick="closeVideoModal()" style="position:absolute;top:-36px;right:0;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;">✕</button>
-      <video id="modal-video" controls style="width:100%;border-radius:8px;display:block;">
-        <source id="modal-video-src" src="" type="video/mp4" />
+      <button onclick="closeVideoModal()" aria-label="Close demo" style="position:absolute;top:-36px;right:0;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;">✕</button>
+      <video id="modal-video" controls playsinline style="width:100%;max-height:76vh;border-radius:8px;display:block;">
+        <source id="modal-video-src" type="video/mp4" />
       </video>
     </div>
   </div>

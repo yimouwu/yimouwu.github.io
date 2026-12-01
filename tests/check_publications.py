@@ -1,0 +1,135 @@
+"""Check the published research tables, links and media from the repository root."""
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+NUMBER = re.compile(r"[+-]?\d+\.\d+")
+# Row counts and ordered numeric-cell hashes from the two source PDFs.
+TABLES = {
+    "pose-tum-c3vd": (6, "9b04ec4d17be5a34dc191538bb45ee2acab3d6caa8929ea4212ad2dd7112e3e0"),
+    "pose-tartanair": (13, "0a80238d41128c2d0b97f89460e7681f6f2dab2a96651afdc85fa22bc787f994"),
+    "full-camera-ablation": (4, "6c4125320c93ed9c266f9dfd6b60fe7fea64ede03259f548648b48a928c6fc61"),
+    "metric-tum-c3vd": (3, "6a55e5f634d3a5b563d4858dd2dd958713074859422bf018e5a8caff24891bed"),
+    "metric-tartanair": (6, "731d46cc97cef840f48a8f41a775019e58860dfd916ef937ac253b0d6ab270ea"),
+    "scale-comparison": (4, "e35ae5dfbb1430c773b41295c03def9dd043f95066fbee62f47e82bbf4361d73"),
+    "prc-intervention": (20, "33805598fb3e8dfe5cd2fce62b3d0e7fbbe250ee39a4380b79b9e77b6c57bec9"),
+    "prior-retention": (16, "1d965075bf7eeb5b88c019dd07cd5b954dfebf59efe65012cd8132263f9411e2"),
+}
+VIDEOS = {
+    "vpggt/static/videos/factory-tartanair-v2.mp4": (61.77, False),
+    "vpggt/static/videos/endoscopy-c3vd.mp4": (100.63, False),
+    "assets/images/publication/omnipiano/featured-fur-elise.mp4": (18.0, True),
+}
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = set()
+        self.urls = set()
+        self.videos = {}
+        self.rows = {}
+        self.table = None
+        self.row = None
+        self.cell = None
+        self.feed(path.read_text())
+
+    def handle_starttag(self, tag, pairs):
+        attrs = dict(pairs)
+        if "id" in attrs:
+            assert attrs["id"] not in self.ids, attrs["id"]
+            self.ids.add(attrs["id"])
+        self.urls.update(attrs[key] for key in ("href", "src", "poster") if attrs.get(key))
+        if tag == "video" and attrs.get("src"):
+            self.videos[attrs["src"]] = attrs
+        if tag == "table" and attrs.get("id") in TABLES:
+            self.table = attrs["id"]
+            self.rows[self.table] = []
+        if self.table and tag == "tr":
+            self.row = []
+        if self.table and tag == "td":
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if self.table and tag == "td":
+            self.row.extend(NUMBER.findall("".join(self.cell)))
+            self.cell = None
+        if self.table and tag == "tr" and self.row:
+            self.rows[self.table].append(" ".join(self.row))
+        if tag == "table":
+            self.table = None
+
+
+def check_tables(project):
+    assert project.rows.keys() == TABLES.keys()
+    for name, (count, digest) in TABLES.items():
+        rows = project.rows[name]
+        assert len(rows) == count, (name, len(rows), count)
+        assert sha256("\n".join(rows).encode()).hexdigest() == digest, name
+
+
+def check_assets(project, home):
+    urls = project.urls | home.urls
+    for expected in (
+        "https://arxiv.org/abs/2610.05531v1",
+        "https://github.com/yimouwu/vpggt",
+        "https://arxiv.org/abs/2611.00243",
+        "https://github.com/SAIL-Research-Lab/omnipiano",
+        "https://sail-research-lab.github.io/omnipiano/",
+        "vpggt/#demos",
+    ):
+        assert expected in urls, expected
+
+    for name in project.urls:
+        url = urlsplit(name)
+        if url.scheme or url.netloc:
+            continue
+        local = unquote(url.path)
+        target = (ROOT if local.startswith("/") else ROOT / "vpggt") / local.lstrip("/")
+        assert target.exists(), name
+        if not local and url.fragment:
+            assert url.fragment in project.ids, name
+        assert target.suffix.lower() not in {".mov", ".pdf"}, name
+        if target.is_file():
+            assert target.stat().st_size < 25 * 1024**2, name
+
+    for name in home.urls:
+        if name.startswith("assets/images/publication/omnipiano/"):
+            assert (ROOT / name).is_file(), name
+
+    for path, attrs in project.videos.items():
+        assert f"vpggt/{path}" in VIDEOS, path
+        assert {"controls", "muted", "playsinline", "poster"} <= attrs.keys(), path
+        assert "autoplay" not in attrs and attrs.get("preload") == "none", path
+    assert len(project.videos) == 2
+    assert next(path for path in VIDEOS if "omnipiano" in path) in home.urls
+
+
+def check_videos():
+    for path, (duration, audio) in VIDEOS.items():
+        file = ROOT / path
+        assert file.stat().st_size < 25 * 1024**2, path
+        info = json.loads(subprocess.check_output([
+            "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(file)
+        ]))
+        codecs = [(s["codec_type"], s["codec_name"]) for s in info["streams"]]
+        assert codecs == ([("video", "h264"), ("audio", "aac")] if audio else [("video", "h264")]), path
+        assert abs(float(info["format"]["duration"]) - duration) < 0.15, path
+
+
+if __name__ == "__main__":
+    project = Page(ROOT / "vpggt/index.html")
+    home = Page(ROOT / "index.html")
+    check_tables(project)
+    check_assets(project, home)
+    check_videos()
+    print(f"PASS: {len(TABLES)} paper tables, publication links and assets, {len(VIDEOS)} H.264 videos")

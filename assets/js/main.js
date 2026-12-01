@@ -139,24 +139,32 @@ function toggleAbstract(btn) {
 
 
 /* VIDEO MODAL */
+let videoModalTrigger;
+
 function openVideoModal(src) {
   var modal = document.getElementById('video-modal');
   var video = document.getElementById('modal-video');
   var source = document.getElementById('modal-video-src');
+  videoModalTrigger = document.activeElement;
   source.src = src;
-  video.load();
-  video.play();
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
+  modal.querySelector('button').focus();
+  video.load();
+  video.play().catch(function() {
+    // Native controls remain available if autoplay is denied.
+  });
 }
 
 function closeVideoModal() {
   var modal = document.getElementById('video-modal');
+  if (!modal || modal.style.display === 'none') return;
   var video = document.getElementById('modal-video');
   video.pause();
   video.currentTime = 0;
   modal.style.display = 'none';
   document.body.style.overflow = '';
+  videoModalTrigger?.focus();
 }
 
 document.addEventListener('DOMContentLoaded', function() {

@@ -1,0 +1,11 @@
+# Verification log
+
+## Publication and project page update
+
+- Hypothesis. Static HTML and compressed native video can deliver both updates within GitHub Pages limits.
+- Check. `python3 tests/check_publications.py` must pass with exact paper table values, existing local publication assets and valid targets, playable H.264 videos, no VPGGT audio streams, and each new web asset under 25 MiB.
+- Browser smoke. Run `SITE_ORIGIN=http://127.0.0.1:8766 node tests/check_publications_browser.cjs` against a local server with HTTP byte range support. Expect playable and seekable videos within 0.1 s of the requested position, no uncaught browser errors, scrollable tables on mobile and a working dark-mode modal.
+- Deployment. Push the passed gate to `origin/main` and compare the remote ref. Check the published routes and media after GitHub Pages updates.
+- Baseline. `369f242` with untracked repository instructions and existing local assets preserved.
+- Initial checks. The unchanged page was missing all eight tables. The built-in Python server also ignored video range requests. The same seek assertion passed with a range-capable server. A homepage network check identified a pre-existing optional blog cover with a working placeholder, verified against the baseline.
+- Local result. PASS for eight paper tables, updated publication links, and three H.264 videos. PASS in Chrome for desktop and 390 px mobile playback and seeking, responsive tables, dark-mode modal, and no new local errors. The two VPGGT videos have no audio stream. Media sizes are 16,614,003 B, 25,874,267 B, and 1,791,520 B.
