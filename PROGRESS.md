@@ -127,3 +127,4 @@
 
 - Acceptance before editing. Run `python3 tests/check_publications.py` and `rg -F 'from dynamics and state estimation to control.</p>' index.html`. Require the static suite to pass and the updated sentence to match once. Check the same sentence at the public URL after deploy.
 - Local result. The static suite passed and the revised sentence matched exactly once in the mentor disclosure.
+- Published result. GitHub Pages run `47064610332` for commit `774a7fc6644291c26e4aa88973550cc573feabdb` succeeded. The revised sentence matched exactly once at the standard homepage URL.
