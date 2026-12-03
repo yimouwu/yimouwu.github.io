@@ -61,7 +61,13 @@ async function checkProjectLayout(page) {
 
 async function checkHomeLayout(page) {
   assert.equal(await page.locator('h1').innerText(), 'Yimou Wu');
-  assert.match(await page.locator('.hero-intro').first().innerText(), /Yimou Wu \(吴贻谋\), and I also go by Kevin/);
+  const intro = page.locator('.hero-intro');
+  assert.equal(await intro.count(), 2);
+  assert.match(await intro.first().innerText(),
+    /Yimou Wu \(吴贻谋\), and I also go by Kevin\. I’m an MPhil student/);
+  assert.match(await intro.last().innerText(), /^Previously,/);
+  const mentor = page.locator('#mentors a[href="https://wrld.github.io/"]');
+  assert.equal(await mentor.textContent(), 'Dr. Jiaxin Guo');
   assert.ok(await page.locator('#mentors').evaluate(mentors => {
     const section = mentors.closest('section');
     return section.previousElementSibling.id === 'research-interests' &&

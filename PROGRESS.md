@@ -116,3 +116,8 @@
 - Local result. The browser check failed on the previous introduction and passed after the update. Both suites passed, the mentor markup matched its previous version, and marks decoded without layout overflow at 320, 390, and 1365 CSS pixels. Inspected education, experience and honors panels, including mobile dark mode.
 - Sources. Confirmed equal contribution on the OmniPiano project page. The institution marks are small local copies of the CUHK, CUHK-Shenzhen and Berkeley News site icons, the AIRS symbol cropped from its institute header, and the ByteDance logomark from CompaniesLogo.
 - Published result. Content commit `0a18e90152d5af73259fdc32728445a4691927db` reached origin/main, GitHub Pages run `47059440657` completed successfully, and the public browser suite passed. The stylesheet served by the public homepage matched the checked local file byte for byte.
+
+## Homepage bio and mentor title
+
+- Acceptance before editing. Run `python3 tests/check_publications.py` and `SITE_ORIGIN=http://127.0.0.1:8766 node tests/check_publications_browser.cjs`. Verify that the name and MPhil sentences share a paragraph, the second paragraph still starts with Previously, and the mentor disclosure links Dr. Jiaxin Guo to her homepage. Confirm the published homepage after deploy.
+- Local result. The browser check failed against the previous three-paragraph intro and both suites passed after the two copy edits. LinkedIn returned HTTP 999 for both the linked URL and the candidate URL, so no alternate profile address could be confirmed.
