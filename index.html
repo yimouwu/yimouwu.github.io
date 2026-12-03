@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yimou Wu</title>
   <meta name="description" content="Yimou Wu, MPhil student at CUHK researching embodied AI, robot learning, and spatial memory." />
-  <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/css/home.css?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Spectral:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -39,6 +39,7 @@
 
       <div class="hero-text">
         <h1 id="page-title">Yimou Wu</h1>
+        <p class="hero-intro">I’m Yimou Wu (<span lang="zh-Hans">吴贻谋</span>), and I also go by Kevin.</p>
         <p class="hero-intro">
           I’m an MPhil student at The Chinese University of Hong Kong, advised by
           Prof. <a href="https://www.surgery.cuhk.edu.hk/profile.asp?alias=lizheng">Zheng Li</a>.
@@ -109,6 +110,22 @@
     </div>
   </section>
 
+  <section class="section section-compact" aria-label="Acknowledgments">
+    <div class="section-inner">
+      <details class="disclosure mentor-disclosure" id="mentors">
+        <summary>Mentors I’m grateful for</summary>
+        <div class="disclosure-content">
+          <p><a href="https://xuruoyuroy.github.io/">Prof. Ruoyu Xu</a> and
+            <a href="https://sse.cuhk.edu.cn/en/faculty/qianhuihuan">Prof. Huihuan Qian</a>
+            introduced me to robotics as an undergraduate and gave me room to explore how robots work,
+            from dynamics and state estimation to low-level control.</p>
+          <p><a href="https://wrld.github.io/">Jiaxin Guo</a> helped me turn early ideas into research questions
+            and taught me to think more carefully about how to test them.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <!-- ── PUBLICATIONS ── -->
   <section id="research" class="section">
     <div class="section-inner">
@@ -155,7 +172,8 @@
           <div class="pub-info">
             <p class="pub-title"><a href="https://sail-research-lab.github.io/omnipiano/">OmniPiano: Diverse Dexterous Piano-Playing Challenges for Standard, Robust, Safe, and Multi-Agent RL</a></p>
             <p class="pub-authors">
-              Fan Xu, Fan Yang, Yifan Xu, Ruiyuan Zhang, <span class="pub-me">Yimou Wu</span>, Nuo Yi, Muning Wen, Guang Chen, Costas Spanos, Shangding Gu<sup>†</sup>
+              Fan Xu<sup>*</sup>, Fan Yang<sup>*</sup>, Yifan Xu<sup>*</sup>, Ruiyuan Zhang<sup>*</sup>,
+              <span class="pub-me">Yimou Wu</span>, Nuo Yi, Muning Wen, Guang Chen, Costas Spanos, Shangding Gu<sup>†</sup>
             </p>
             <p class="pub-venue"><strong>arXiv</strong> 2026</p>
             <div class="pub-links">
@@ -270,22 +288,6 @@
     </div>
   </section>
 
-  <section class="section section-compact" aria-label="Acknowledgments">
-    <div class="section-inner">
-      <details class="disclosure mentor-disclosure" id="mentors">
-        <summary>Mentors I’m grateful for</summary>
-        <div class="disclosure-content">
-          <p><a href="https://xuruoyuroy.github.io/">Prof. Ruoyu Xu</a> and
-            <a href="https://sse.cuhk.edu.cn/en/faculty/qianhuihuan">Prof. Huihuan Qian</a>
-            introduced me to robotics as an undergraduate and gave me room to explore how robots work,
-            from dynamics and state estimation to low-level control.</p>
-          <p><a href="https://wrld.github.io/">Jiaxin Guo</a> helped me turn early ideas into research questions
-            and taught me to think more carefully about how to test them.</p>
-        </div>
-      </details>
-    </div>
-  </section>
-
   <section id="background" class="section" aria-labelledby="background-title">
     <div class="section-inner">
       <h2 class="section-title" id="background-title">Background</h2>
@@ -299,17 +301,20 @@
         <h3 class="panel-heading" id="education-title">Education</h3>
         <ol class="timeline">
           <li>
+            <img class="institution-mark" src="assets/images/institutions/cuhk.png" alt="" width="40" height="40" loading="lazy" />
             <p class="timeline-date">2025–present</p>
             <h4>MPhil in Surgery (robotics)</h4>
             <p>The Chinese University of Hong Kong</p>
             <p class="muted">Advisor: Prof. Zheng Li</p>
           </li>
           <li>
+            <img class="institution-mark" src="assets/images/institutions/cuhk-shenzhen.png" alt="" width="40" height="40" loading="lazy" />
             <p class="timeline-date">Sep 2021–Jul 2025</p>
             <h4>BEng in Computer Science and Engineering</h4>
             <p>The Chinese University of Hong Kong, Shenzhen</p>
           </li>
           <li>
+            <img class="institution-mark" src="assets/images/institutions/berkeley.png" alt="" width="40" height="40" loading="lazy" />
             <p class="timeline-date">Jun–Aug 2023</p>
             <h4>Visiting Student</h4>
             <p>University of California, Berkeley</p>
@@ -321,12 +326,14 @@
         <h3 class="panel-heading" id="experience-title">Experience</h3>
         <ol class="timeline">
           <li>
+            <img class="institution-mark" src="assets/images/institutions/airs.png" alt="" width="40" height="40" loading="lazy" />
             <p class="timeline-date">May–Nov 2024</p>
             <h4>Undergraduate Research Assistant</h4>
             <p>Shenzhen Institute of Artificial Intelligence and Robotics for Society</p>
             <p class="muted">Supervisors: Prof. Huihuan Qian and Prof. Ruoyu Xu</p>
           </li>
           <li>
+            <img class="institution-mark" src="assets/images/institutions/bytedance.png" alt="" width="40" height="40" loading="lazy" />
             <p class="timeline-date">Dec 2023–Feb 2024</p>
             <h4>Software Development Intern</h4>
             <p>ByteDance · Remote</p>
@@ -338,11 +345,13 @@
         <h3 class="panel-heading" id="teaching-honors-title">Teaching &amp; Honors</h3>
         <div class="background-info">
           <div>
+            <img class="institution-mark" src="assets/images/institutions/cuhk.png" alt="" width="40" height="40" loading="lazy" />
             <h4>Teaching</h4>
             <p>Teaching Assistant, BMEG 5750: Medical Robotics</p>
             <p class="muted">Jan–May 2026 · CUHK</p>
           </div>
           <div>
+            <img class="institution-mark" src="assets/images/institutions/cuhk-shenzhen.png" alt="" width="40" height="40" loading="lazy" />
             <h4>Honors</h4>
             <ul>
               <li>Outstanding Graduate, School of Data Science, CUHK-Shenzhen (2025)</li>

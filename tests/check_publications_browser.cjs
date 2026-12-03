@@ -61,6 +61,16 @@ async function checkProjectLayout(page) {
 
 async function checkHomeLayout(page) {
   assert.equal(await page.locator('h1').innerText(), 'Yimou Wu');
+  assert.match(await page.locator('.hero-intro').first().innerText(), /Yimou Wu \(吴贻谋\), and I also go by Kevin/);
+  assert.ok(await page.locator('#mentors').evaluate(mentors => {
+    const section = mentors.closest('section');
+    return section.previousElementSibling.id === 'research-interests' &&
+      section.nextElementSibling.id === 'research';
+  }));
+  assert.deepEqual(await page.locator('#omnipiano .pub-authors sup').evaluateAll(notes =>
+    notes.filter(note => note.textContent === '*').map(note =>
+      note.previousSibling.textContent.trim().split(',').at(-1).trim())),
+  ['Fan Xu', 'Fan Yang', 'Yifan Xu', 'Ruiyuan Zhang']);
   assert.ok(await page.locator('.hero-photo').evaluate(async image => {
     await image.decode();
     const { width, height } = image.getBoundingClientRect();
@@ -88,13 +98,30 @@ async function checkHomeLayout(page) {
   const teaching = tabs.getByRole('tab', { name: 'Teaching & Honors' });
   await experience.click();
   assert.match(await page.getByRole('tabpanel').innerText(), /ByteDance/);
+  await checkInstitutionMarks(page, ['airs', 'bytedance']);
   await experience.press('ArrowLeft');
   assert.equal(await education.getAttribute('aria-selected'), 'true');
   assert.match(await page.getByRole('tabpanel').innerText(), /University of California, Berkeley/);
+  await checkInstitutionMarks(page, ['cuhk', 'cuhk-shenzhen', 'berkeley']);
   await screenshot(page.locator('#background'), 'background');
   await teaching.click();
   assert.match(await page.getByRole('tabpanel').innerText(), /BMEG 5750/);
+  await checkInstitutionMarks(page, ['cuhk', 'cuhk-shenzhen']);
   assert.equal(await page.getByRole('tabpanel').count(), 1);
+}
+
+async function checkInstitutionMarks(page, expected) {
+  const panel = page.getByRole('tabpanel');
+  const marks = await panel.locator('img.institution-mark').evaluateAll(async images =>
+    Promise.all(images.map(async image => {
+      await image.decode();
+      const card = image.parentElement.getBoundingClientRect();
+      const mark = image.getBoundingClientRect();
+      if (!image.naturalWidth || mark.width < 26 || mark.left < card.left || mark.right > card.right)
+        throw new Error('Missing or overflowing institution mark: ' + image.src);
+      return new URL(image.src).pathname.split('/').at(-1).split('.')[0];
+    })));
+  assert.deepEqual(marks, expected);
 }
 
 async function checkPreview(page, checkLoop = false) {
@@ -279,6 +306,7 @@ async function checkPublicationDemo(page, id, tap = false) {
     return style.backgroundColor === style.borderTopColor;
   }), true, 'The selected tab keeps its filled background after a tap');
   assert.match(await phone.getByRole('tabpanel').innerText(), /ByteDance/);
+  await checkInstitutionMarks(phone, ['airs', 'bytedance']);
   await screenshot(phone.locator('#background'), 'background-mobile');
   await checkPreview(phone);
   await phone.locator('#omnipiano .pub-preview').tap();
