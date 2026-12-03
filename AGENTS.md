@@ -107,7 +107,7 @@ the surrounding file (2-space indentation in HTML/CSS/JS).
 ## PROJECT_MEMORY
 
 - Branch: `main`.
-- Last-known-good site commit: `fabf8014f4a0d03cba2583188f9226029c93a347`.
-- In progress: None. The revised CV wording and linked two-page PDF are verified on the custom domain.
+- Last-known-good site commit: `ba9d40b1e183b4b9a0844e637c7659c29dec36ef`.
+- In progress: None. The homepage redesign and current CV link are verified on the custom domain.
 - Next command on resume: `git status --short --branch`.
 - Open blockers: Future VPGGT point-cloud demos need exported scenes. The Hugging Face link can be added after weights are published. The MPhil start month and the three approximate award months need confirmation.
