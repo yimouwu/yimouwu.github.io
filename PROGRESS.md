@@ -121,3 +121,4 @@
 
 - Acceptance before editing. Run `python3 tests/check_publications.py` and `SITE_ORIGIN=http://127.0.0.1:8766 node tests/check_publications_browser.cjs`. Verify that the name and MPhil sentences share a paragraph, the second paragraph still starts with Previously, and the mentor disclosure links Dr. Jiaxin Guo to her homepage. Confirm the published homepage after deploy.
 - Local result. The browser check failed against the previous three-paragraph intro and both suites passed after the two copy edits. LinkedIn returned HTTP 999 for both the linked URL and the candidate URL, so no alternate profile address could be confirmed.
+- Published result. Content commit `f16ac1c9676fff947bd36c91db7a765200001daa` reached origin/main. GitHub Pages run `47061193902` succeeded and the full browser suite passed at the standard homepage URL.

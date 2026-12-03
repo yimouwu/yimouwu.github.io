@@ -107,7 +107,7 @@ the surrounding file (2-space indentation in HTML/CSS/JS).
 ## PROJECT_MEMORY
 
 - Branch: `main`.
-- Last-known-good site commit: `0a18e90152d5af73259fdc32728445a4691927db`.
-- In progress: None. The homepage introduction, mentor placement, institution marks and OmniPiano authorship are verified on the custom domain.
+- Last-known-good site commit: `f16ac1c9676fff947bd36c91db7a765200001daa`.
+- In progress: None. The homepage bio and mentor title are verified on the custom domain. A replacement LinkedIn URL needs verification from the account’s Public profile & URL page.
 - Next command on resume: `git status --short --branch`.
 - Open blockers: Future VPGGT point-cloud demos need exported scenes. The Hugging Face link can be added after weights are published. The MPhil start month and the three approximate award months need confirmation.
