@@ -12,7 +12,7 @@ published via **GitHub Pages** at the custom domain in `CNAME` (`yimouwu.com`).
   fast, dependency-free static site.
 - **Key technologies:**
   - Plain **HTML5 + CSS3 + vanilla JavaScript** (no framework, no build step).
-  - **Google Fonts** (DM Sans, DM Mono, Inter) loaded via CDN.
+  - **Google Fonts** (DM Sans, Spectral on the homepage) loaded via CDN.
   - **Python 3** scripts used only as one-off generators to author large HTML/CSS
     files (`write_css.py`, `write_page.py`, `append_modal.py`); they are not part
     of any runtime or CI pipeline.
@@ -22,9 +22,9 @@ published via **GitHub Pages** at the custom domain in `CNAME` (`yimouwu.com`).
 
 - **Static site, no backend.** Everything is pre-rendered HTML served as-is.
 - **Entry point:** `index.html` (homepage). It links to:
-  - Shared stylesheet `assets/css/style.css`
-  - Shared script `assets/js/main.js` (animated particle-constellation canvas
-    background, dark-mode toggle, video modal helpers)
+  - Homepage stylesheet `assets/css/home.css`
+  - Shared script `assets/js/main.js` (theme, background tabs, GitHub star count,
+    and publication videos)
   - Media under `assets/images/` (profile photos, publication teasers, blog covers,
     demo videos).
 - **Sub-pages are self-contained:** project pages (`vpggt/index.html`) and blog
@@ -44,7 +44,8 @@ published via **GitHub Pages** at the custom domain in `CNAME` (`yimouwu.com`).
 ├── .gitignore
 ├── assets/
 │   ├── css/
-│   │   ├── style.css           # Global stylesheet (CSS tokens in :root)
+│   │   ├── home.css            # Homepage styles and theme tokens
+│   │   ├── style.css           # Legacy stylesheet used by the blog post
 │   │   └── write_css.py        # One-off Python generator for style.css
 │   ├── js/
 │   │   ├── main.js             # Canvas bg, theme toggle, video modal
@@ -78,13 +79,13 @@ Push to the default branch (`main`); GitHub Pages serves the root automatically.
 The `CNAME` file pins the custom domain.
 
 ### Editing conventions
-- Prefer **editing `index.html`, `style.css`, and `main.js` directly**. The
+- Prefer **editing `index.html`, `home.css`, and `main.js` directly**. The
   `*.py` "writer" scripts were used to emit these files once; if you re-run them,
   they overwrite the targets, so keep them in sync or avoid running them after
   manual edits.
 - Keep the page framework-free and dependency-light; do not introduce a bundler
   unless there is a clear need.
-- Use the existing CSS custom properties (`:root` tokens like `--max-w`, `--brown`)
+- Use the existing CSS custom properties (`:root` tokens like `--width`, `--accent`)
   for consistent styling.
 
 ### Testing

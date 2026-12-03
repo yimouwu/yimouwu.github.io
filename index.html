@@ -4,26 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yimou Wu</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=af6be13" />
+  <meta name="description" content="Yimou Wu, MPhil student at CUHK researching embodied AI, robot learning, and spatial memory." />
+  <link rel="stylesheet" href="assets/css/home.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Spectral:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
 
-  <canvas id="bg-canvas"></canvas>
+  <a href="#bio" class="skip-link">Skip to content</a>
 
   <!-- ── TOP NAV ── -->
   <header id="topnav">
     <div class="nav-inner">
-      <div class="nav-identity">
-        <span class="nav-name">Yimou (Kevin) Wu</span>
-        <span class="nav-sub">M.Phil. @ CUHK</span>
-      </div>
-      <nav class="nav-links">
+      <a href="#bio" class="nav-name">Yimou Wu</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#research-interests">Research</a>
         <a href="#research">Publications</a>
+        <a href="#blog">Blog</a>
         <a href="#open-source">Open Source</a>
-        <a href="#misc">Teaching</a>
+        <a href="#background">Background</a>
       </nav>
       <button id="theme-toggle" aria-label="Toggle dark mode">
         <span class="theme-icon">&#9790;</span>
@@ -31,19 +31,17 @@
     </div>
   </header>
 
+  <main>
+
   <!-- ── HERO / BIO ── -->
-  <section id="bio">
+  <section id="bio" tabindex="-1" aria-labelledby="page-title">
     <div class="hero-inner">
 
       <div class="hero-text">
+        <h1 id="page-title">Yimou Wu</h1>
         <p class="hero-intro">
-          Hello! I'm Yimou (Kevin) Wu (吴贻谋), a M.Phil. student at CUHK, advised by
-          Prof. <a href="https://www.surgery.cuhk.edu.hk/profile.asp?alias=lizheng" target="_blank" class="hero-prof-link">Zheng Li</a>.
-        </p>
-        <p class="hero-intro" id="research-interests">
-          My research in embodied AI and robot learning combines geometry-grounded perception,
-          memory-augmented decision making, and real-time control. I ask how robots can tell whether
-          their spatial beliefs are still reliable and decide when to look again, recall past experience, or act.
+          I’m an MPhil student at The Chinese University of Hong Kong, advised by
+          Prof. <a href="https://www.surgery.cuhk.edu.hk/profile.asp?alias=lizheng">Zheng Li</a>.
         </p>
         <p class="hero-intro">
           Previously, I completed my B.Eng. at CUHK-Shenzhen and was a visiting student at UC Berkeley.
@@ -69,11 +67,45 @@
       </div>
 
       <div class="hero-photo-wrap">
-        <img src="assets/images/profile.jpeg" alt="Yimou Wu" class="hero-photo"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="hero-photo-placeholder">YW</div>
+        <img src="assets/images/profile.jpeg?v=20261203" alt="Yimou Wu" class="hero-photo" width="224" height="224" fetchpriority="high" />
       </div>
 
+    </div>
+  </section>
+
+  <section id="research-interests" class="section" aria-labelledby="research-title">
+    <div class="section-inner">
+      <h2 class="section-title" id="research-title">Research Interests</h2>
+      <p class="research-summary">
+        My research in embodied AI and robot learning combines geometry-grounded perception,
+        memory-augmented decision making, and real-time control. I ask how robots can tell whether
+        their spatial beliefs are still reliable and decide when to look again, recall past experience, or act.
+      </p>
+      <details class="disclosure" id="research-thoughts">
+        <summary>General thoughts</summary>
+        <div class="disclosure-content">
+          <p>I’m interested in building robots that can return to a familiar task and tell which parts of their experience still apply.</p>
+          <ul class="research-directions">
+            <li>
+              <strong>Learning to understand scenes.</strong> I want to test whether training on large, diverse sets of robot trajectories can produce
+              a shared visual representation that supports depth, segmentation, motion estimation, and 3D reconstruction,
+              and which of those cues matter for deciding where to look or reach.
+            </li>
+            <li>
+              <strong>Remembering and reasoning.</strong> I want to compare what a language model can retrieve from images,
+              text summaries, and time-stamped point clouds under the same memory budget. A 3D record may help the model
+              reason across viewpoints. When an object has moved, a fresh observation may be more valuable.
+            </li>
+            <li>
+              <strong>Closing the perception–action loop.</strong> A learned policy or feedback controller can turn current vision
+              and robot state into an action. I want to use real-robot rollouts to test when that action succeeds,
+              and use the failures to guide what data to collect next.
+            </li>
+          </ul>
+          <p class="ideal-case"><strong>Ideal case.</strong> A robot returns to a workbench, retrieves the last reliable view of a tool,
+            checks its pose if the scene has changed, and passes a target to a controller that can correct the reach as new observations arrive.</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -88,47 +120,6 @@
 
       <div class="pub-list">
 
-        <!-- <div class="pub-item pub-featured">
-          <div class="pub-media">
-            <img src="assets/images/pub_paper1.jpg" alt=""
-                 onerror="this.parentElement.classList.add('no-media')" />
-          </div>
-          <div class="pub-info">
-            <p class="pub-title">Your Paper Title Here: A Subtitle That Explains the Core Idea</p>
-            <p class="pub-authors">
-              <span class="pub-me">Yimou Wu</span>,
-              Co-Author One, Co-Author Two, Advisor Name
-            </p>
-            <p class="pub-venue">CVPR 2025 &nbsp;<span class="pub-award">Oral</span></p>
-            <div class="pub-links">
-              <a href="#" class="pub-link">Website</a>
-              <a href="#" class="pub-link">arXiv</a>
-              <a href="#" class="pub-link">Code</a>
-              <a href="#" class="pub-link">Video</a>
-            </div>
-          </div>
-        </div> -->
-
-        <!-- <div class="pub-item pub-featured">
-          <div class="pub-media">
-            <img src="assets/images/pub_paper1.jpg" alt=""
-                 onerror="this.parentElement.classList.add('no-media')" />
-          </div>
-          <div class="pub-info">
-            <p class="pub-title">VPPT: Deep Prior Learning for Embodied Scene Reconstruction and Tracking</p>
-            <p class="pub-authors">
-              <span class="pub-me">Yimou Wu</span>, Jiaxin Guo, Yun-hui Liu, Zheng Li
-            </p>
-            <p class="pub-venue">CVPR 2025 &nbsp;<span class="pub-award">Oral</span></p>
-            <div class="pub-links">
-              <a href="#" class="pub-link">Website</a>
-              <a href="#" class="pub-link">arXiv</a>
-              <a href="#" class="pub-link">Code</a>
-              <a href="#" class="pub-link">Video</a>
-            </div>
-          </div>
-        </div> -->
-
         <div class="pub-item pub-featured">
           <div class="pub-media">
             <a href="vpggt/" class="pub-preview" aria-label="VPGGT project page">
@@ -141,6 +132,7 @@
               <span class="pub-me">Yimou Wu</span>, Jiaxin Guo, Yun-hui Liu<sup>†</sup>, Zheng Li<sup>†</sup>
             </p>
             <p class="pub-venue"><strong>arXiv</strong> 2026</p>
+            <p class="pub-description">Uses geometric priors in feed-forward 3D reconstruction and tests when pose refinement degrades a supplied estimate.</p>
             <div class="pub-links">
               <a href="vpggt/" class="pub-link">Website</a>
               <a href="https://arxiv.org/abs/2610.05531v1" class="pub-link">arXiv</a>
@@ -195,6 +187,7 @@
               Jinke Ren, Zezhou Cui, Liangchen Tan, Junkun Hong, Gehan Hu, Shuangyu Zhu, Shaohan Jiang, Ge Wang, Junyuan Tan, Zhenglin Wan, Zheng Li, Zhen Li, Shuguang Cui, Yiming Zhao, Yatong Han
             </p>
             <p class="pub-venue"><strong>CoRL</strong> 2026 <span class="pub-venue-sec">(NeurIPS 2025 Workshop)</span></p>
+            <p class="pub-description">Brings memories of scenes and past attempts into a robot’s long-horizon planning loop.</p>
             <div class="pub-links">
               <a href="https://sp4595.github.io/robomemory/" class="pub-link">Website</a>
               <a href="https://arxiv.org/abs/2508.01415" class="pub-link">Paper</a>
@@ -252,33 +245,12 @@
     </div>
   </section>
 
-  <!-- Draft blog section. Restore the navigation link when the first post is ready.
-  <section id="blog" class="section">
+  <section id="blog" class="section section-compact">
     <div class="section-inner">
       <h2 class="section-title">Blog</h2>
-
-      <div class="blog-list">
-        <a href="blog/robot-intelligence-embodiment/" class="blog-item">
-          <div class="blog-media">
-            <img src="assets/images/blog/robot-intelligence-embodiment/cover.png" alt="Robot, Intelligence and Embodiment"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="blog-media-placeholder" style="display:none;">[ cover &mdash; coming soon ]</div>
-          </div>
-          <div class="blog-info">
-            <p class="blog-title">Robot, Intelligence and Embodiment</p>
-            <p class="blog-meta">Draft &#183; 2026</p>
-            <p class="blog-excerpt">
-              On how machines come to perceive, understand, and act in the physical world &mdash;
-              a first-principles exploration of embodiment, intelligence, and the gradient of
-              philosophical&ndash;scientific civilization. Coming soon.
-            </p>
-          </div>
-        </a>
-      </div>
+      <p class="muted">Posts are in preparation.</p>
     </div>
   </section>
-
-  -->
 
   <section id="open-source" class="section">
     <div class="section-inner">
@@ -298,37 +270,96 @@
     </div>
   </section>
 
-  <!-- ── TEACHING / SERVICE / AWARDS ── -->
-  <section id="misc" class="section">
+  <section class="section section-compact" aria-label="Acknowledgments">
     <div class="section-inner">
-
-      <h2 class="section-title">Teaching</h2>
-      <ul class="misc-list">
-        <li>Teaching Assistant for BMEG 5750: Medical Robotics (2025–2026, CUHK)</li>
-      </ul>
-
-      <!-- Service: to be filled in when available
-      <h2 class="section-title misc-sub-title">Service</h2>
-      <ul class="misc-list">
-        <li>Academic journal reviewing: xxx</li>
-        <li>Conference reviewing: xxx, xxx, xxx</li>
-      </ul>
-      -->
-
-      <h2 class="section-title misc-sub-title">Awards &amp; Honors</h2>
-      <ul class="misc-list">
-        <li>Outstanding Graduate, School of Data Science, CUHK-Shenzhen</li>
-        <li>President, School of Data Science (SDS) Student Club (SSC), 2023&ndash;2024</li>
-        <li>Second Prize, The 14th Chinese Mathematics Competitions (non-mathematics majors)</li>
-        <li>Peer Advisor Award, School of Data Science, 2024</li>
-      </ul>
-
+      <details class="disclosure mentor-disclosure" id="mentors">
+        <summary>Mentors I’m grateful for</summary>
+        <div class="disclosure-content">
+          <p><a href="https://xuruoyuroy.github.io/">Prof. Ruoyu Xu</a> and
+            <a href="https://sse.cuhk.edu.cn/en/faculty/qianhuihuan">Prof. Huihuan Qian</a>
+            introduced me to robotics as an undergraduate and gave me room to explore how robots work,
+            from dynamics and state estimation to low-level control.</p>
+          <p><a href="https://wrld.github.io/">Jiaxin Guo</a> helped me turn early ideas into research questions
+            and taught me to think more carefully about how to test them.</p>
+        </div>
+      </details>
     </div>
   </section>
 
+  <section id="background" class="section" aria-labelledby="background-title">
+    <div class="section-inner">
+      <h2 class="section-title" id="background-title">Background</h2>
+      <div class="background-tabs" hidden>
+        <button type="button" data-panel="education">Education</button>
+        <button type="button" data-panel="experience">Experience</button>
+        <button type="button" data-panel="misc">Teaching &amp; Honors</button>
+      </div>
+
+      <section class="background-panel" id="education" aria-labelledby="education-title">
+        <h3 class="panel-heading" id="education-title">Education</h3>
+        <ol class="timeline">
+          <li>
+            <p class="timeline-date">2025–present</p>
+            <h4>MPhil in Surgery (robotics)</h4>
+            <p>The Chinese University of Hong Kong</p>
+            <p class="muted">Advisor: Prof. Zheng Li</p>
+          </li>
+          <li>
+            <p class="timeline-date">Sep 2021–Jul 2025</p>
+            <h4>BEng in Computer Science and Engineering</h4>
+            <p>The Chinese University of Hong Kong, Shenzhen</p>
+          </li>
+          <li>
+            <p class="timeline-date">Jun–Aug 2023</p>
+            <h4>Visiting Student</h4>
+            <p>University of California, Berkeley</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="background-panel" id="experience" aria-labelledby="experience-title">
+        <h3 class="panel-heading" id="experience-title">Experience</h3>
+        <ol class="timeline">
+          <li>
+            <p class="timeline-date">May–Nov 2024</p>
+            <h4>Undergraduate Research Assistant</h4>
+            <p>Shenzhen Institute of Artificial Intelligence and Robotics for Society</p>
+            <p class="muted">Supervisors: Prof. Huihuan Qian and Prof. Ruoyu Xu</p>
+          </li>
+          <li>
+            <p class="timeline-date">Dec 2023–Feb 2024</p>
+            <h4>Software Development Intern</h4>
+            <p>ByteDance · Remote</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="background-panel" id="misc" aria-labelledby="teaching-honors-title">
+        <h3 class="panel-heading" id="teaching-honors-title">Teaching &amp; Honors</h3>
+        <div class="background-info">
+          <div>
+            <h4>Teaching</h4>
+            <p>Teaching Assistant, BMEG 5750: Medical Robotics</p>
+            <p class="muted">Jan–May 2026 · CUHK</p>
+          </div>
+          <div>
+            <h4>Honors</h4>
+            <ul>
+              <li>Outstanding Graduate, School of Data Science, CUHK-Shenzhen (2025)</li>
+              <li>Peer Advisor Award, School of Data Science (2024)</li>
+              <li>Second Prize, 14th Chinese Mathematics Competitions (non-mathematics majors, 2023)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  </main>
+
   <footer id="footer">
     <div class="footer-inner">
-      <p>© 2026 Yimou Wu &nbsp;·&nbsp; Last updated October 2026</p>
+      <p>© 2026 Yimou Wu &nbsp;·&nbsp; Updated December 2026</p>
     </div>
   </footer>
 
@@ -342,6 +373,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20261203"></script>
 </body>
 </html>

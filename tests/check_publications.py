@@ -164,7 +164,7 @@ def check_cv():
     assert "(Kevin)" not in cv and "(Kevin)" not in info
     assert re.findall(r"(?m)^RESEARCH EXPERIENCE[ \t]*$", cv) == ["RESEARCH EXPERIENCE"]
     home = (ROOT / "index.html").read_text()
-    interests = re.search(r'<p class="hero-intro" id="research-interests">\s*([^<]+)</p>', home)
+    interests = re.search(r'<p class="research-summary">\s*([^<]+)</p>', home)
     assert interests, "Missing research interests on the homepage"
     statement = " ".join(interests[1].split())
     assert re.search(r"EDUCATION.*Visiting Student.*Research interests\. " + re.escape(statement)
@@ -199,8 +199,7 @@ def check_cv():
         ("Peer Advisor Award", "Dec 2024"),
     ):
         assert re.search(rf"(?m)^{award}[^\n]+{date}$", cv)
-    assert "Peer Advisor Award, School of Data Science, 2024" in home
-    assert "ByteDance" not in home
+    assert "Peer Advisor Award, School of Data Science (2024)" in home
 
 
 

@@ -59,6 +59,44 @@ async function checkProjectLayout(page) {
   }
 }
 
+async function checkHomeLayout(page) {
+  assert.equal(await page.locator('h1').innerText(), 'Yimou Wu');
+  assert.ok(await page.locator('.hero-photo').evaluate(async image => {
+    await image.decode();
+    const { width, height } = image.getBoundingClientRect();
+    return Math.abs(width - height) < 1 && getComputedStyle(image).borderRadius === '50%';
+  }));
+  assert.ok(await page.locator('#blog').evaluate(blog =>
+    blog.nextElementSibling.id === 'open-source' && !blog.querySelector('a')));
+  assert.ok(await page.locator('html').evaluate(root => root.scrollWidth <= root.clientWidth));
+
+  for (const id of ['research-thoughts', 'mentors']) {
+    const disclosure = page.locator('#' + id);
+    const summary = disclosure.locator('summary');
+    assert.equal(await disclosure.getAttribute('open'), null);
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await disclosure.getAttribute('open'), '');
+    await screenshot(disclosure, id);
+    await page.keyboard.press('Space');
+    assert.equal(await disclosure.getAttribute('open'), null);
+  }
+
+  const tabs = page.getByRole('tablist', { name: 'Background' });
+  const experience = tabs.getByRole('tab', { name: 'Experience' });
+  const education = tabs.getByRole('tab', { name: 'Education' });
+  const teaching = tabs.getByRole('tab', { name: 'Teaching & Honors' });
+  await experience.click();
+  assert.match(await page.getByRole('tabpanel').innerText(), /ByteDance/);
+  await experience.press('ArrowLeft');
+  assert.equal(await education.getAttribute('aria-selected'), 'true');
+  assert.match(await page.getByRole('tabpanel').innerText(), /University of California, Berkeley/);
+  await screenshot(page.locator('#background'), 'background');
+  await teaching.click();
+  assert.match(await page.getByRole('tabpanel').innerText(), /BMEG 5750/);
+  assert.equal(await page.getByRole('tabpanel').count(), 1);
+}
+
 async function checkPreview(page, checkLoop = false) {
   const video = page.locator('#omnipiano .pub-preview video');
   await video.scrollIntoViewIfNeeded();
@@ -160,9 +198,8 @@ async function checkPublicationDemo(page, id, tap = false) {
   assert.equal((await opportunities.innerText()).replace(/\s+/g, ' ').trim(), opportunitiesText);
   const lightColor = await opportunities.evaluate(element => getComputedStyle(element).color);
   await screenshot(page.locator('#bio'), 'bio-light');
-  assert.equal(await page.locator('a[href="#blog"]').count(), 0);
-  assert.equal(await page.locator('#blog').isVisible(), false);
   assert.match(await page.locator('.hero-intro').last().innerText(), /B\.Eng\. at CUHK-Shenzhen/);
+  await checkHomeLayout(page);
   const contribution = page.locator('#open-source');
   assert.ok(await contribution.isVisible());
   assert.match(await contribution.innerText(), /Contributor/);
@@ -174,6 +211,7 @@ async function checkPublicationDemo(page, id, tap = false) {
   await staticPage.goto(origin + '/#open-source', { waitUntil: 'domcontentloaded' });
   const staticBadge = staticPage.getByRole('link', { name: '17.1k GitHub stars for Embodied-AI-Guide' });
   assert.match(await staticBadge.innerText(), /★\s*17\.1k stars/);
+  assert.equal(await staticPage.locator('#background .background-panel:visible').count(), 3);
   await staticPage.close();
   const badgePage = await browser.newPage();
   const api = 'https://api.github.com/repos/TianxingChen/Embodied-AI-Guide';
@@ -233,6 +271,15 @@ async function checkPublicationDemo(page, id, tap = false) {
   const secondLine = await opportunityLines[1].boundingBox();
   assert.ok(secondLine.y > firstLine.y, 'Opportunity sentences should wrap on mobile');
   await screenshot(phone.locator('#bio'), 'bio-mobile');
+  assert.ok(await phone.locator('html').evaluate(root => root.scrollWidth <= root.clientWidth));
+  await phone.getByRole('tab', { name: 'Experience' }).tap();
+  const activeTab = phone.getByRole('tab', { name: 'Experience', selected: true });
+  assert.equal(await activeTab.evaluate(el => {
+    const style = getComputedStyle(el);
+    return style.backgroundColor === style.borderTopColor;
+  }), true, 'The selected tab keeps its filled background after a tap');
+  assert.match(await phone.getByRole('tabpanel').innerText(), /ByteDance/);
+  await screenshot(phone.locator('#background'), 'background-mobile');
   await checkPreview(phone);
   await phone.locator('#omnipiano .pub-preview').tap();
   await inspectMedia(phone.locator('#modal-video'), false);
@@ -253,5 +300,5 @@ async function checkPublicationDemo(page, id, tap = false) {
 
   assert.deepEqual(issues, []);
   await browser.close();
-  console.log('PASS: publication previews and modals, Open Source and CV, VPGGT layout and permanent fine-tuning table');
+  console.log('PASS: homepage layout, disclosures and background tabs, publication videos, Open Source, CV and VPGGT');
 })().catch(error => { console.error(error); process.exit(1); });

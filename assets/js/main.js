@@ -3,6 +3,7 @@
 ═══════════════════════════════════════════════════════════ */
 (function initCanvas() {
   const canvas = document.getElementById('bg-canvas');
+  if (!canvas) return;
   const ctx    = canvas.getContext('2d');
   let W, H, particles;
 
@@ -135,6 +136,60 @@ function toggleAbstract(btn) {
     /* sun = light mode, moon = dark mode */
     if (icon) icon.innerHTML = next === 'dark' ? '&#9728;' : '&#9790;';
   });
+})();
+
+(function initBackgroundTabs() {
+  const tabList = document.querySelector('.background-tabs');
+  if (!tabList) return;
+
+  const tabs = [...tabList.querySelectorAll('button')];
+  const panels = tabs.map(tab => document.getElementById(tab.dataset.panel));
+
+  tabs.forEach((tab, index) => {
+    const panel = panels[index];
+    tab.id = panel.id + '-tab';
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+    tab.addEventListener('click', () => select(index));
+  });
+
+  function select(active) {
+    tabs.forEach((tab, index) => {
+      const selected = index === active;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[index].hidden = !selected;
+    });
+  }
+
+  function selectFromHash() {
+    const index = panels.findIndex(panel => '#' + panel.id === location.hash);
+    if (index !== -1) select(index);
+    return index;
+  }
+
+  tabList.addEventListener('keydown', event => {
+    const current = tabs.indexOf(event.target);
+    let next;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (current + tabs.length - 1) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+
+    event.preventDefault();
+    select(next);
+    tabs[next].focus();
+  });
+
+  if (selectFromHash() === -1) select(0);
+  window.addEventListener('hashchange', selectFromHash);
+  tabList.setAttribute('role', 'tablist');
+  tabList.setAttribute('aria-label', 'Background');
+  tabList.hidden = false;
 })();
 
 
